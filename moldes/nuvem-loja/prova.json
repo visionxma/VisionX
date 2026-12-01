@@ -1,0 +1,227 @@
+{
+  "referencia": "https://www.nuvemshop.com.br/",
+  "molde": "nuvem-loja",
+  "captura": "/Users/victorgabryellferreiraqueiroz/.jarvis/visionx/clones/capturas/nuvemshop",
+  "quando": "2026-11-03T02:09:23.652Z",
+  "limiar": 0.12,
+  "larguras": {
+    "390": {
+      "altura_molde_origem": 9544,
+      "rolagem_lateral": 0,
+      "secoes": [
+        {
+          "secao": 1,
+          "tipo": "bento de 4 cartões com foto (trilho no celular)",
+          "ref": {
+            "y": 1364,
+            "altura": 822
+          },
+          "molde": {
+            "y": -32,
+            "altura": 822
+          },
+          "total": 0.039,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 822
+        },
+        {
+          "secao": 2,
+          "tipo": "acordeão de passos + palco com a loja de demonstração",
+          "ref": {
+            "y": 2154,
+            "altura": 2314
+          },
+          "molde": {
+            "y": 758,
+            "altura": 2314
+          },
+          "total": 0.0003,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 2314
+        },
+        {
+          "secao": 4,
+          "tipo": "faixa escura centrada com mídia (IA)",
+          "ref": {
+            "y": 5655,
+            "altura": 788
+          },
+          "molde": {
+            "y": 3073,
+            "altura": 788
+          },
+          "total": 0.0061,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 788
+        },
+        {
+          "secao": 6,
+          "tipo": "cartão dividido + fileira de 5 diferenciais",
+          "ref": {
+            "y": 10081,
+            "altura": 1458
+          },
+          "molde": {
+            "y": 7499,
+            "altura": 1458
+          },
+          "total": 0.0078,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1458
+        },
+        {
+          "secao": 9,
+          "tipo": "chamada final com mídia larga",
+          "ref": {
+            "y": 13301,
+            "altura": 587
+          },
+          "molde": {
+            "y": 8957,
+            "altura": 587
+          },
+          "total": 0.0141,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 587
+        }
+      ],
+      "total": 0.0096,
+      "pior": 0.039,
+      "passou": true
+    },
+    "1440": {
+      "altura_molde_origem": 9781,
+      "rolagem_lateral": 0,
+      "secoes": [
+        {
+          "secao": 1,
+          "tipo": "bento de 4 cartões com foto (trilho no celular)",
+          "ref": {
+            "y": 1710,
+            "altura": 1506
+          },
+          "molde": {
+            "y": 0,
+            "altura": 1506
+          },
+          "total": 0.0011,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1506
+        },
+        {
+          "secao": 2,
+          "tipo": "acordeão de passos + palco com a loja de demonstração",
+          "ref": {
+            "y": 3216,
+            "altura": 1154
+          },
+          "molde": {
+            "y": 1506,
+            "altura": 1154
+          },
+          "total": 0.0001,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1154
+        },
+        {
+          "secao": 4,
+          "tipo": "faixa escura centrada com mídia (IA)",
+          "ref": {
+            "y": 6810,
+            "altura": 1096
+          },
+          "molde": {
+            "y": 2660,
+            "altura": 1096
+          },
+          "total": 0.0039,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1096
+        },
+        {
+          "secao": 6,
+          "tipo": "cartão dividido + fileira de 5 diferenciais",
+          "ref": {
+            "y": 11768,
+            "altura": 1092
+          },
+          "molde": {
+            "y": 7618,
+            "altura": 1092
+          },
+          "total": 0.0023,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1092
+        },
+        {
+          "secao": 9,
+          "tipo": "chamada final com mídia larga",
+          "ref": {
+            "y": 14693,
+            "altura": 1070
+          },
+          "molde": {
+            "y": 8711,
+            "altura": 1070
+          },
+          "total": 0.0038,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1070
+        }
+      ],
+      "total": 0.0021,
+      "pior": 0.0039,
+      "passou": true
+    }
+  },
+  "omitidas": [
+    {
+      "secao": 0,
+      "tipo": "hero em vídeo + faixa de marcas",
+      "motivo": "hero montada por script (texto e vídeo em position:fixed fora da seção, quadro depende do instante), aviso de cookies por cima e faixa \"+180 mil marcas\" com fotos e logos de lojas clientes reais; no produto a hero é refeita na mesma composição com o print real"
+    },
+    {
+      "secao": 3,
+      "tipo": "vitrine de lojas",
+      "motivo": "vitrine de lojas reais de clientes da referência"
+    },
+    {
+      "secao": 5,
+      "tipo": "painéis presos na rolagem",
+      "motivo": "painéis presos pela rolagem com o texto em opacidade 0 dirigido por script e 2 de 4 fundos em vídeo; a captura não tem um estado fixo"
+    },
+    {
+      "secao": 7,
+      "tipo": "grade de números e foto",
+      "motivo": "números de mercado da referência (+720 apps, +2.000 especialistas) e foto de pessoa; a captura de 1440 desta seção saiu em branco"
+    },
+    {
+      "secao": 8,
+      "tipo": "planos",
+      "motivo": "preços dos planos da referência; o HotelGestão não publica preço nesta página"
+    }
+  ],
+  "faltando": [],
+  "passou": true,
+  "falhas": []
+}
