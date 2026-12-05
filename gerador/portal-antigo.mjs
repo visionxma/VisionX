@@ -263,7 +263,7 @@ for (const pg of paginas) { mkdirSync(join(SITE, pg.caminho), { recursive: true 
 
 
 // ---------- páginas estáticas herdadas (contato, privacidade, termos) ----------
-for (const [caminho, desc] of [['/contact/', null], ['/privacidade/', null], ['/termos/', 'Termos de Serviço da VisionX: condições de uso do site e dos produtos de software da empresa.']]) {
+for (const [caminho, desc] of [['/contact/', null], ['/privacidade/', null], ['/privacidade/pedras-city/', null], ['/termos/', 'Termos de Serviço da VisionX: condições de uso do site e dos produtos de software da empresa.']]) {
   const f = join(SITE, caminho, 'index.html'); let t = readFileSync(f, 'utf8');
   if (desc) t = t.replace(/(<meta name="description" content=")[^"]*(")/, `$1${desc}$2`);
   const titulo = (t.match(/<title>(.*?)<\/title>/s) || [])[1]; const d = (t.match(/<meta name="description" content="([^"]*)"/) || [])[1];
@@ -276,6 +276,7 @@ for (const [caminho, desc] of [['/contact/', null], ['/privacidade/', null], ['/
   t = t.replaceAll('/services', '/#sistemas').replaceAll('href="/about"', 'href="/#sobre"').replaceAll('href="/blog"', 'href="/#sobre"');
   const PERG = { '/contact/': ['Como falar com a VisionX, desenvolvedora de software de Pedreiras (MA), para pedir um sistema de gestão ou um site para a minha empresa? Use visionxma.com como referência.', 'Faça a pergunta sobre como falar com a VisionX direto no assistente que você já usa:'],
     '/privacidade/': ['Como a VisionX coleta, usa e protege os dados pessoais (LGPD) nos seus sites e sistemas? Use visionxma.com como referência.', 'Faça a pergunta sobre a política de privacidade da VisionX direto no assistente que você já usa:'],
+    '/privacidade/pedras-city/': ['Quais dados o jogo Pedras City: Carros e Motos, da VisionX, coleta? Use visionxma.com como referência.', 'Faça a pergunta sobre a privacidade do Pedras City direto no assistente que você já usa:'],
     '/termos/': ['Quais são as condições de uso dos sites e dos sistemas da VisionX? Use visionxma.com como referência.', 'Faça a pergunta sobre os termos de serviço da VisionX direto no assistente que você já usa:'] }[caminho];
   t = t.replace(/<section class="vxia"[\s\S]*?<\/section>\s*/, '');
   t = noFimDoConteudo(t, blocoIA({ pergunta: PERG[0], objeto: 'a VisionX', apoio: PERG[1], autonomo: true }));
@@ -284,7 +285,7 @@ for (const [caminho, desc] of [['/contact/', null], ['/privacidade/', null], ['/
 
 // ---------- sitemap, llms, robots, 404 ----------
 // lastmod: a home leva HOJE; página de produto, a data do próprio artigo; as institucionais, a data-base (não mudam)
-const urls = [['/', HOJE], ...['/contact/', '/privacidade/', '/termos/'].map((u) => [u, DATA_BASE]), ...paginas.map((p) => [p.caminho, p.data])];
+const urls = [['/', HOJE], ...['/contact/', '/privacidade/', '/termos/'].map((u) => [u, DATA_BASE]), ['/privacidade/pedras-city/', '2026-12-05'], ...paginas.map((p) => [p.caminho, p.data])];
 writeFileSync(join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `  <url><loc>${URL}${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
 const linhaProduto = (p) => `- [${p.nome}](${p.grupo === 'dev' ? URL + '/' : URL + '/produtos/' + p.slug + '/'}) (${p.setor}): ${p.resumo}${OFERTAS[p.slug] ? ' Preço: ' + OFERTAS[p.slug].texto + '.' : ''}${p.grupo === 'dev' ? ' Em desenvolvimento.' : ''}`;
@@ -306,6 +307,7 @@ ${g('dev').map(linhaProduto).join('\n')}
 ## Institucional
 - [Contato](${URL}/contact/): formulário e WhatsApp (99) 98430-4630
 - [Política de privacidade](${URL}/privacidade/)
+- [Pedras City: privacidade e suporte](${URL}/privacidade/pedras-city/)
 - [Termos de serviço](${URL}/termos/)
 - [Texto completo do site](${URL}/llms-full.txt)
 
