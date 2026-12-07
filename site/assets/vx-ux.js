@@ -1,4 +1,4 @@
-// VisionX — melhorias de UX: barra de progresso, WhatsApp, voltar-ao-topo, cookies (LGPD)
+// VisionX — melhorias de UX: barra de progresso, WhatsApp, voltar-ao-topo
 (function () {
   var WHATS = 'https://wa.me/5599984304630?text=' + encodeURIComponent('Olá! Vim pelo site da VisionX e quero um orçamento.');
   var INSTA = 'https://www.instagram.com/visionx.dev/';
@@ -13,14 +13,6 @@
     '.vx-insta{bottom:90px;width:58px;height:58px;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}' +
     '.vx-top{bottom:158px;width:46px;height:46px;background:#0a0e14;opacity:0;pointer-events:none}' +
     '.vx-top.show{opacity:1;pointer-events:auto}' +
-    '.vx-cookie{position:fixed;left:22px;bottom:22px;max-width:420px;z-index:9998;background:#0f1622;color:#e7ecf2;border:1px solid #1b2430;border-radius:16px;padding:20px 22px;box-shadow:0 10px 40px rgba(0,0,0,.35);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transform:translateY(140%);transition:transform .45s cubic-bezier(.22,1,.36,1)}' +
-    '.vx-cookie.show{transform:none}' +
-    '.vx-cookie h4{margin:0 0 6px;font-size:15px;color:#fff}' +
-    '.vx-cookie a{color:' + CY + ';text-decoration:none}.vx-cookie a:hover{text-decoration:underline}' +
-    '.vx-cookie-btns{display:flex;gap:10px;margin-top:14px}' +
-    '.vx-btn{flex:1;padding:9px 12px;border-radius:9px;border:0;font:inherit;font-weight:600;font-size:13px;cursor:pointer}' +
-    '.vx-btn.p{background:' + CY + ';color:#04121a}.vx-btn.s{background:transparent;color:#9fb0c2;border:1px solid #2a3646}' +
-    '@media(max-width:560px){.vx-cookie{left:12px;right:12px;bottom:12px;max-width:none}}' +
     '.vx-skip{position:fixed;left:-999px;top:10px;z-index:10000;background:#0a0e14;color:#fff;padding:10px 18px;border-radius:9px;text-decoration:none;font:600 14px system-ui}.vx-skip:focus{left:10px}' +
     'a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid ' + CY + ';outline-offset:2px}';
   document.head.appendChild(css);
@@ -67,29 +59,5 @@
       top.classList.toggle('show', sc > 400);
     }
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-    // 4) banner de cookies (LGPD)
-    var consent = null; try { consent = localStorage.getItem('vx-cookie-consent'); } catch (e) {}
-    if (!consent) {
-      var c = document.createElement('div');
-      c.className = 'vx-cookie';
-      c.innerHTML =
-        '<h4>🍪 Cookies & privacidade</h4>' +
-        '<div>Usamos cookies de estatística (Google Analytics e Microsoft Clarity), com base no legítimo interesse, para entender o uso do site e melhorá-lo. Você pode recusar. ' +
-        'Veja a <a href="/privacidade/">Política de Privacidade</a>.</div>' +
-        '<div class="vx-cookie-btns">' +
-        '<button class="vx-btn p" data-a="accepted">Entendi</button>' +
-        '<button class="vx-btn s" data-a="rejected">Recusar</button></div>';
-      document.body.appendChild(c);
-      setTimeout(function () { c.classList.add('show'); }, 600);
-      c.querySelectorAll('[data-a]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          try { localStorage.setItem('vx-cookie-consent', b.getAttribute('data-a')); } catch (e) {}
-          c.classList.remove('show'); setTimeout(function () { c.remove(); }, 450);
-          if (b.getAttribute('data-a') === 'accepted' && window.vxOnAccept) window.vxOnAccept();
-          if (b.getAttribute('data-a') === 'rejected' && window.vxOnReject) window.vxOnReject();
-        });
-      });
-    }
   });
 })();

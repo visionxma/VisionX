@@ -44,15 +44,16 @@
 
     if (!valido) return;
 
-    /* Medicao SEMPRE (ordem do Victor, 07/12/2026: "a maioria nao aceita cookies"):
-       estatistica ligada por padrao, base legal legitimo interesse; publicidade
-       negada ate o "Entendi". Quem clicou em "Recusar" (vx-cookie-consent =
-       rejected) fica com tudo negado e sem Clarity. */
+    /* Medicao SEMPRE (ordem do Victor, 07/12/2026: aviso de cookies fora do site,
+       "nao ajuda em nada"): estatistica e publicidade ligadas por padrao, base legal
+       legitimo interesse, sem nenhum aviso na tela. Unica excecao: quem usou o botao
+       "Recusar a medicao" da pagina /privacidade/ (vx-cookie-consent = rejected) fica
+       com tudo negado e sem Clarity. */
     var recusou = false;
     try { recusou = localStorage.getItem('vx-cookie-consent') === 'rejected'; } catch (e) {}
+    var estado = recusou ? 'denied' : 'granted';
     gtag('consent', 'default', {
-      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-      analytics_storage: recusou ? 'denied' : 'granted'
+      ad_storage: estado, ad_user_data: estado, ad_personalization: estado, analytics_storage: estado
     });
 
     if (GA4_ID) {
@@ -66,11 +67,11 @@
     }
 
     /* Mapa de cliques e de rolagem: Microsoft Clarity, projeto "VisionX — site"
-       (07/12/2026, conta visionxma@gmail.com). Carrega SEMPRE (legitimo
-       interesse), salvo quem clicou em "Recusar" no aviso (/assets/vx-ux.js). */
+       (07/12/2026, conta visionxma@gmail.com). Carrega SEMPRE (legitimo interesse),
+       salvo quem recusou em /privacidade/. */
     var CLARITY_ID = 'zpfejrb91h';
     var clarityLigado = false;
-    window.vxOnConsent = function () {
+    function ligarClarity() {
       try {
         if (!CLARITY_ID || clarityLigado) return;
         clarityLigado = true;
@@ -80,17 +81,27 @@
           y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
         })(window, document, 'clarity', 'script', CLARITY_ID);
       } catch (e) {}
-    };
-    window.vxOnReject = function () {
+    }
+    /* Recusa guardada: botao "Recusar a medicao" da pagina de privacidade
+       (data-vx-recusar) ou link #cookies. Nega os 4 consentimentos e o Clarity. */
+    function recusarMedicao() {
+      try { localStorage.setItem('vx-cookie-consent', 'rejected'); } catch (e) {}
       try { gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' }); } catch (e) {}
       try { if (typeof window.clarity === 'function') window.clarity('consent', false); } catch (e) {}
-    };
-    window.vxOnAccept = function () {
-      try { gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }); } catch (e) {}
-      window.vxOnConsent();
-    };
-    if (!recusou) window.vxOnConsent();
-    try { if (localStorage.getItem('vx-cookie-consent') === 'accepted') window.vxOnAccept(); } catch (e) {}
+    }
+    window.vxRecusarMedicao = recusarMedicao;
+    document.addEventListener('click', function (ev) {
+      try {
+        var el = ev.target && ev.target.closest ? ev.target.closest('[data-vx-recusar], a[href$="#cookies"]') : null;
+        if (!el) return;
+        ev.preventDefault();
+        recusarMedicao();
+        var msg = document.querySelector('[data-vx-recusar-msg]');
+        if (msg) msg.hidden = false;
+        el.setAttribute('aria-pressed', 'true');
+      } catch (e) {}
+    });
+    if (!recusou) ligarClarity();
 
     if (GTM_ID) {
       var g = document.createElement('script');
