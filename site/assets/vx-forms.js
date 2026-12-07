@@ -48,6 +48,8 @@
       var r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       var j = await r.json();
       if (!r.ok || !j.ok) throw new Error(j && j.erro || 'erro');
+      // Conversao no GA4 (evento principal "generate_lead", 07/12/2026): so o contato que chegou ao servidor.
+      if (isContact) { try { if (window.vxTrack) window.vxTrack('generate_lead', { formulario: 'contato', pagina: location.pathname }); } catch (e) {} }
       form.style.display = 'none';
       if (done) { done.style.display = 'block'; } else { form.reset(); alert('Recebido! Obrigado pelo contato.'); }
     } catch (err) {

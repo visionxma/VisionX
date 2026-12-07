@@ -54,6 +54,25 @@
       gtag('config', GA4_ID);
     }
 
+    /* Mapa de cliques e de rolagem: Microsoft Clarity, projeto "VisionX — site"
+       (07/12/2026, conta visionxma@gmail.com). Ele grava a sessao (anonima),
+       entao so liga depois do "Aceitar" do aviso de cookies (vx-cookie-consent,
+       em /assets/vx-ux.js): ja aceito, carrega agora; senao, no clique. */
+    var CLARITY_ID = 'zpfejrb91h';
+    var clarityLigado = false;
+    window.vxOnConsent = function () {
+      try {
+        if (!CLARITY_ID || clarityLigado) return;
+        clarityLigado = true;
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', CLARITY_ID);
+      } catch (e) {}
+    };
+    try { if (localStorage.getItem('vx-cookie-consent') === 'accepted') window.vxOnConsent(); } catch (e) {}
+
     if (GTM_ID) {
       var g = document.createElement('script');
       g.async = true;
