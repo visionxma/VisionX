@@ -75,10 +75,10 @@
       c.className = 'vx-cookie';
       c.innerHTML =
         '<h4>🍪 Cookies & privacidade</h4>' +
-        '<div>Usamos cookies e dados para melhorar a sua experiência, lembrar o idioma e entender o uso do site. ' +
+        '<div>Usamos cookies de estatística (Google Analytics e Microsoft Clarity), com base no legítimo interesse, para entender o uso do site e melhorá-lo. Você pode recusar. ' +
         'Veja a <a href="/privacidade/">Política de Privacidade</a>.</div>' +
         '<div class="vx-cookie-btns">' +
-        '<button class="vx-btn p" data-a="accepted">Aceitar</button>' +
+        '<button class="vx-btn p" data-a="accepted">Entendi</button>' +
         '<button class="vx-btn s" data-a="rejected">Recusar</button></div>';
       document.body.appendChild(c);
       setTimeout(function () { c.classList.add('show'); }, 600);
@@ -86,7 +86,8 @@
         b.addEventListener('click', function () {
           try { localStorage.setItem('vx-cookie-consent', b.getAttribute('data-a')); } catch (e) {}
           c.classList.remove('show'); setTimeout(function () { c.remove(); }, 450);
-          if (b.getAttribute('data-a') === 'accepted' && window.vxOnConsent) window.vxOnConsent();
+          if (b.getAttribute('data-a') === 'accepted' && window.vxOnAccept) window.vxOnAccept();
+          if (b.getAttribute('data-a') === 'rejected' && window.vxOnReject) window.vxOnReject();
         });
       });
     }
