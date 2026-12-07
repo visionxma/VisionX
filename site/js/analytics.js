@@ -99,8 +99,46 @@
         var msg = document.querySelector('[data-vx-recusar-msg]');
         if (msg) msg.hidden = false;
         el.setAttribute('aria-pressed', 'true');
+        if (el.hasAttribute('data-vx-recusa-rodape')) rotuloRecusaRodape(el, true);
       } catch (e) {}
     });
+    /* Link discreto "Recusar medicao" no rodape de toda pagina (07/12/2026):
+       a recusa nao pode ficar so em /privacidade/. Chama a mesma recusarMedicao()
+       pelo clique acima (data-vx-recusar). Alvo de toque com 44px de altura. */
+    function rotuloRecusaRodape(el, recusada) {
+      var t = el.querySelector('.text-sm') || el;
+      t.textContent = recusada ? 'Medição recusada' : 'Recusar medição';
+      el.setAttribute('aria-disabled', recusada ? 'true' : 'false');
+    }
+    function montarRecusaRodape() {
+      try {
+        if (document.querySelector('[data-vx-recusar],a[href$="#cookies"]')) return;
+        var rodape = document.querySelector('footer');
+        if (!rodape) return;
+        var st = document.createElement('style');
+        st.textContent = '.vx-recusa-rodape{display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem;font-size:.875rem;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:3px;cursor:pointer}' +
+          '.vx-recusa-rodape:hover,.vx-recusa-rodape:focus-visible{opacity:1}.vx-recusa-rodape[aria-disabled=true]{opacity:.6;text-decoration:none;cursor:default}' +
+          '.vx-recusa-linha{display:flex;justify-content:center;max-width:100%;padding:0 1rem .5rem}';
+        document.head.appendChild(st);
+        var a = document.createElement('a');
+        a.href = '#cookies';
+        a.setAttribute('data-vx-recusar', '');
+        a.setAttribute('data-vx-recusa-rodape', '');
+        a.className = 'vx-recusa-rodape';
+        var d = document.createElement('div');
+        d.className = 'text-sm';
+        a.appendChild(d);
+        rotuloRecusaRodape(a, recusou);
+        /* Linha propria, centralizada, no fim do rodape: dentro da fileira de links
+           legais ela espremia (65px em 360) e ficava sob os botoes flutuantes. */
+        var linha = document.createElement('div');
+        linha.className = 'vx-recusa-linha';
+        linha.appendChild(a);
+        rodape.appendChild(linha);
+      } catch (e) {}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montarRecusaRodape);
+    else montarRecusaRodape();
     if (!recusou) ligarClarity();
 
     if (GTM_ID) {
