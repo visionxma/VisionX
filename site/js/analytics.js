@@ -44,6 +44,17 @@
 
     if (!valido) return;
 
+    /* Medicao SEMPRE (ordem do Victor, 07/12/2026: "a maioria nao aceita cookies"):
+       estatistica ligada por padrao, base legal legitimo interesse; publicidade
+       negada ate o "Entendi". Quem clicou em "Recusar" (vx-cookie-consent =
+       rejected) fica com tudo negado e sem Clarity. */
+    var recusou = false;
+    try { recusou = localStorage.getItem('vx-cookie-consent') === 'rejected'; } catch (e) {}
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      analytics_storage: recusou ? 'denied' : 'granted'
+    });
+
     if (GA4_ID) {
       var s = document.createElement('script');
       s.async = true;
@@ -55,9 +66,8 @@
     }
 
     /* Mapa de cliques e de rolagem: Microsoft Clarity, projeto "VisionX — site"
-       (07/12/2026, conta visionxma@gmail.com). Ele grava a sessao (anonima),
-       entao so liga depois do "Aceitar" do aviso de cookies (vx-cookie-consent,
-       em /assets/vx-ux.js): ja aceito, carrega agora; senao, no clique. */
+       (07/12/2026, conta visionxma@gmail.com). Carrega SEMPRE (legitimo
+       interesse), salvo quem clicou em "Recusar" no aviso (/assets/vx-ux.js). */
     var CLARITY_ID = 'zpfejrb91h';
     var clarityLigado = false;
     window.vxOnConsent = function () {
@@ -71,7 +81,16 @@
         })(window, document, 'clarity', 'script', CLARITY_ID);
       } catch (e) {}
     };
-    try { if (localStorage.getItem('vx-cookie-consent') === 'accepted') window.vxOnConsent(); } catch (e) {}
+    window.vxOnReject = function () {
+      try { gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' }); } catch (e) {}
+      try { if (typeof window.clarity === 'function') window.clarity('consent', false); } catch (e) {}
+    };
+    window.vxOnAccept = function () {
+      try { gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }); } catch (e) {}
+      window.vxOnConsent();
+    };
+    if (!recusou) window.vxOnConsent();
+    try { if (localStorage.getItem('vx-cookie-consent') === 'accepted') window.vxOnAccept(); } catch (e) {}
 
     if (GTM_ID) {
       var g = document.createElement('script');
