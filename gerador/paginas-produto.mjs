@@ -213,7 +213,6 @@ ${outros.length ? `<section class="vxp-sec" id="outros"><div class="padding-glob
     let corpo = main;
     let ativosMolde = null;
     if (molde) {
-      ativosMolde = publicarAtivos(molde, siteDir);
       const ctx = {
         p, esc, comLinks, tabelaHtml, slugId, ic, siteDir, versao: (c) => versao(siteDir, c),
         h1, lede, titulo, grupoNome, grupoHref: p.grupo === 'gestao' ? '/#sistemas' : '/#ferramentas',
@@ -223,7 +222,8 @@ ${outros.length ? `<section class="vxp-sec" id="outros"><div class="padding-glob
         recursos, secoes, faq, motivos, art, data, dataExtenso: extenso(data),
         relLinks, pergunta, q, outros: outros.map((o) => ({ ...o, iconeSrc: o.icone ? ic(o.icone) : null })),
       };
-      corpo = corpoComMolde(molde, ctx) + '</main>';
+      const vestido = corpoComMolde(molde, ctx);
+      if (vestido) { corpo = vestido + '</main>'; ativosMolde = publicarAtivos(molde, siteDir); }
     }
 
     const V = ' w-variant-b70328b2-1dfd-ba7a-c1d1-5c2a5b388d0d';
@@ -233,7 +233,7 @@ ${outros.length ? `<section class="vxp-sec" id="outros"><div class="padding-glob
       if (!topoPagina.includes(de)) throw new Error('barra: não achei ' + de);
       topoPagina = topoPagina.replace(de, para);
     }
-    paginas.push({ caminho, slug: p.slug, molde: molde?.id || null, html: topoPagina + corpo.replace(/<\/main>$/, footerHtml + '</main>') + rodape, titulo, desc, art, faq, nPal, recursos, nome: p.nome, data });
+    paginas.push({ caminho, slug: p.slug, molde: ativosMolde ? molde.id : null, html: topoPagina + corpo.replace(/<\/main>$/, footerHtml + '</main>') + rodape, titulo, desc, art, faq, nPal, recursos, nome: p.nome, data });
     if (art && (nPal < 800 || nPal > 1500)) avisos.push(`${p.slug}: artigo com ${nPal} palavras (meta 800 a 1.500)`);
   }
   return { paginas, avisos };
