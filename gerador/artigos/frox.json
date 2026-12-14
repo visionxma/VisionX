@@ -1,6 +1,6 @@
 {
  "slug": "frox",
-  "atualizado": "2026-11-02",
+ "atualizado": "2026-12-14",
  "nome": "FroX",
  "titulo_artigo": "Gestão de frotas: custo por km, frete e motorista",
  "resumo": "Gestão de frotas com custo por km, simulador de frete, abastecimento pelo celular e acerto de motorista. Conheça o FroX e comece no plano grátis.",
@@ -139,7 +139,7 @@
   },
   {
    "p": "O motorista usa o sistema pelo celular?",
-   "r": "O aplicativo do motorista faz parte do Plano Frotas. Por ele o motorista lança abastecimentos, pedágio, chapa, diária e adiantamento com foto de comprovante, e tudo aparece no painel do escritório. O titular também pode usar o sistema pelo navegador do celular em qualquer plano."
+   "r": "O aplicativo do motorista faz parte do Plano Frotas. Por ele o motorista lança abastecimentos, pedágio, chapa, diária e adiantamento com foto de comprovante, e tudo aparece no painel do escritório. O app FroX - Motorista está na App Store e no Google Play. O escritório tem ainda o app FroX - Gestão de Frotas na App Store, e o titular pode usar o sistema pelo navegador do celular em qualquer plano."
   }
  ],
  "fontes": [

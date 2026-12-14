@@ -1,6 +1,6 @@
 # VisionX — texto completo do site
 
-Atualizado em 2 de novembro de 2026.
+Atualizado em 14 de dezembro de 2026.
 
 ## FroX
 Endereço: https://visionxma.com/produtos/frox/
@@ -64,7 +64,7 @@ O pagamento é processado pelo Asaas, que aceita Pix, boleto bancário e cartão
 Não. O FroX funciona sem rastreador. O rastreamento, quando desejado, é um serviço contratado à parte, direto com o parceiro, e o FroX dá acesso ao painel dele. O sistema roda no navegador e pode ser instalado como aplicativo no computador e no celular.
 
 **O motorista usa o sistema pelo celular?**
-O aplicativo do motorista faz parte do Plano Frotas. Por ele o motorista lança abastecimentos, pedágio, chapa, diária e adiantamento com foto de comprovante, e tudo aparece no painel do escritório. O titular também pode usar o sistema pelo navegador do celular em qualquer plano.
+O aplicativo do motorista faz parte do Plano Frotas. Por ele o motorista lança abastecimentos, pedágio, chapa, diária e adiantamento com foto de comprovante, e tudo aparece no painel do escritório. O app FroX - Motorista está na App Store e no Google Play. O escritório tem ainda o app FroX - Gestão de Frotas na App Store, e o titular pode usar o sistema pelo navegador do celular em qualquer plano.
 
 ---
 
@@ -186,7 +186,7 @@ Sim. O SoftPay emite NFC-e, a nota do consumidor, e NF-e direto do caixa. Você 
 O Plano Mensal custa R$109 por mês. O Plano Anual sai por 12x R$83,08 ou R$997 à vista, contra R$1.308 de 12 meses no mensal. O sistema é o mesmo; o anual inclui configuração da loja, loja online montada e suporte completo por 12 meses.
 
 **Preciso instalar alguma coisa?**
-Não. O SoftPay abre no navegador do celular e do computador. Se quiser, é possível instalar como aplicativo. O caixa funciona com leitor de código de barras, e a loja online recebe pedidos com Pix.
+Não. O SoftPay abre no navegador do celular e do computador. Se quiser, é possível instalar como aplicativo, e no iPhone há o app SoftPay PDV: Estoque e Fiado, grátis para baixar na App Store. O caixa funciona com leitor de código de barras, e a loja online recebe pedidos com Pix.
 
 **Posso cancelar ou pedir reembolso?**
 Pode. O mensal cancela quando quiser pelo WhatsApp, sem multa. Em qualquer plano, o reembolso integral pode ser pedido em até 14 dias depois do pagamento, por e-mail. Depois desse prazo, o plano anual não é reembolsável.
@@ -291,7 +291,7 @@ O app gera o arquivo TXT no leiaute da Receita, com a abertura, os imóveis (uma
 ### Lavoura, equipe, mercado e planos
 Para quem planta, o app tem safras, talhões, caderno de campo, custo por hectare, chuva do pluviômetro e colheita com o comprador, além de área por GPS, máquinas e manutenção, estoque de insumos e clima da fazenda. Para converter a área, o site responde [quantos metros tem um hectare](https://finagro.app/quantos-metros-tem-um-hectare) e calcula [alqueire em hectare](https://finagro.app/alqueire-em-hectare). A equipe entra com papel e permissão: no plano Campo são 5 pessoas. No mercado, há a cotação do boi gordo pela CONAB, notícias do agro, marketplace de animais, simulador de crédito do Pronaf e o assistente FINAGRO AI.
 
-O plano Campo é grátis para sempre: até 3 fazendas, 5 pessoas e 1.000 animais com ficha, com todas as funções. Essencial custa R$ 59,90 por mês ou R$ 599 por ano (6 fazendas, 10 pessoas, 5.000 animais); Profissional, R$ 149,90 ou R$ 1.499 (15 fazendas, 30 pessoas, 25.000 animais); Avançado, R$ 299,90 ou R$ 2.999 (50 fazendas, 100 pessoas, animais sem limite). O Empresarial parte de R$ 699 por mês. O aplicativo está na Google Play para Android; no iPhone, no tablet e no computador, funciona pelo navegador em app.finagro.app.
+O plano Campo é grátis para sempre: até 3 fazendas, 5 pessoas e 1.000 animais com ficha, com todas as funções. Essencial custa R$ 59,90 por mês ou R$ 599 por ano (6 fazendas, 10 pessoas, 5.000 animais); Profissional, R$ 149,90 ou R$ 1.499 (15 fazendas, 30 pessoas, 25.000 animais); Avançado, R$ 299,90 ou R$ 2.999 (50 fazendas, 100 pessoas, animais sem limite). O Empresarial parte de R$ 699 por mês. O aplicativo está na App Store para iPhone, desde 31 de outubro de 2026, e no Google Play para Android; no tablet e no computador, funciona pelo navegador em app.finagro.app.
 
 ### Perguntas frequentes
 **O FINAGRO é grátis mesmo?**
@@ -301,7 +301,7 @@ O plano Campo é grátis para sempre e não pede cartão: até 3 fazendas, 5 pes
 Para lançar, funciona. Sem sinal, o gasto, a venda ou a vacina ficam salvos no celular e sobem sozinhos quando a internet voltar. Para entrar pela primeira vez num aparelho e ver o que a equipe lançou em outro celular, é preciso sinal.
 
 **Tem para iPhone?**
-O aplicativo de celular está na Play Store, para Android. No iPhone, no tablet e no computador, o FINAGRO funciona pelo navegador em app.finagro.app, com a mesma conta e os mesmos dados.
+Sim. O FINAGRO está na App Store desde 31 de outubro de 2026, grátis para baixar, com o nome Finagro: Pecuária e Lavoura. No Android, o app está no Google Play. No tablet e no computador, funciona pelo navegador em app.finagro.app, com a mesma conta e os mesmos dados.
 
 **O FINAGRO emite a GTA?**
 Não. A GTA é emitida no sistema da defesa agropecuária do seu estado. No FINAGRO você registra as GTAs emitidas, o app lembra um dia antes do vencimento e avisa quando falta anotar a vacina que trava a guia.
@@ -809,12 +809,12 @@ Não. Você entra em cada rede pela tela de login dela e autoriza. A chave de ac
 ## XMusic
 Endereço: https://visionxma.com/produtos/xmusic/
 
-O XMusic é o app de música da VisionX, com o lema Sua música, sem ruído. No iPhone, ele toca as músicas que você importa, sem conta e sem coletar dados pessoais.
+O XMusic é o app de música da VisionX, com o lema Sua música, sem ruído. Está na App Store desde 29 de outubro de 2026, grátis para iPhone, e toca as músicas que você importa, sem conta e sem coletar dados pessoais.
 
 ### Duas versões, um mesmo propósito
 O XMusic é o app de música da VisionX e existe em duas versões com propósitos próximos. A versão para iPhone é um reprodutor que toca as músicas que a pessoa importa. A versão para Android, além de tocar, inclui uma aba para baixar áudio. O lema que aparece no app do iPhone resume a proposta: sua música, sem ruído, com uma interface pensada para ouvir sem distrações.
 
-A versão do iPhone foi desenvolvida com Expo e React Native e tem o identificador br.visionx.xmusic. A de Android usa o mesmo identificador e chegou à versão 3.0, antes chamada Toada e depois renomeada para XMusic em 21 de outubro de 2026. Segundo a nota do projeto, o app de Android é instalado à mão, sem publicação em loja, e o de iPhone aguarda a revisão da Apple.
+A versão do iPhone foi desenvolvida com Expo e React Native e tem o identificador br.visionx.xmusic. A de Android usa o mesmo identificador e chegou à versão 3.0, antes chamada Toada e depois renomeada para XMusic em 21 de outubro de 2026. Segundo a nota do projeto, o app de Android é instalado à mão, sem publicação em loja. O de iPhone foi aprovado pela Apple e está na App Store desde 29 de outubro de 2026.
 
 ### A biblioteca no iPhone
 O app do iPhone tem quatro abas: Músicas, Favoritas, Playlists e Ajustes. Em Músicas, o botão Importar músicas permite trazer arquivos de áudio do iPhone ou do iCloud Drive. Enquanto a biblioteca está vazia, o app orienta a importar os arquivos. Cada faixa importada passa a aparecer na lista, pronta para tocar e para ser organizada da maneira que a pessoa preferir.
@@ -827,7 +827,7 @@ A aba Favoritas reúne as músicas que a pessoa marcou. Se nenhuma foi marcada, 
 Apagar uma playlist exige confirmação, e o app esclarece que as músicas continuam na biblioteca. Isso evita o receio de perder arquivos ao reorganizar listas. Se a pessoa tentar adicionar uma faixa sem ter criado playlist, o app avisa que é preciso criar uma primeiro. Playlists vazias exibem uma orientação sobre como incluir músicas a partir da aba Músicas. Assim, a organização das listas fica sob controle de quem usa o app.
 
 ### Reprodução, fila e timer
-O player oferece o controle de repetição, que alterna entre três estados: sem repetir, repetir tudo e repetir uma faixa. Há também uma fila de reprodução, que define o que toca em seguida, e um timer para dormir. Ao acioná-lo, o app pergunta quando parar a música, e uma das opções é parar no fim da faixa atual. Outra opção permite desligar o timer.
+O player oferece o controle de repetição, que alterna entre três estados: sem repetir, repetir tudo e repetir uma faixa. Há também uma fila de reprodução, que define o que toca em seguida, e um timer para dormir. Ao acioná-lo, o app pergunta quando parar a música, e uma das opções é parar no fim da faixa atual. Outra opção permite desligar o timer. Segundo a descrição da App Store, o player em tela cheia também tem controles na tela de bloqueio, modo aleatório e velocidade de reprodução, e a biblioteca tem busca.
 
 Esses recursos atendem ao uso noturno e ao uso durante deslocamentos, em que o aparelho fica no bolso e o controle precisa ser rápido. A tela de Ajustes tem a seção Aparência e reprodução, que reúne preferências do player. As preferências, assim como as músicas, playlists e favoritas, ficam guardadas apenas no aparelho, segundo a política de privacidade publicada pelo projeto.
 
@@ -841,14 +841,14 @@ A versão para Android organiza a biblioteca em Músicas, Álbuns, Artistas, Pla
 
 Outros recursos são widget, integração com Android Auto e Assistente, estatísticas, detecção de duplicadas, corte de trecho para toque, edição de informações, exportação e importação de listas .m3u e backup em arquivo .json. As letras vêm do arquivo MP3 ou do serviço lrclib.net, com acompanhamento linha a linha, ou podem ser escritas à mão. A aba Baixar trata de TikTok, YouTube, Instagram, Kwai e Facebook.
 
-### Limites conhecidos e estado atual
+### Limites conhecidos e disponibilidade
 A nota do projeto registra limites medidos no Android. O YouTube falhou na rede doméstica do desenvolvedor, com pedido de confirmação de que não é robô. Em aparelhos com páginas de memória de 16 KB, o conversor de áudio não abre, e o app usa um plano alternativo sem conversão, o que impede o download de TikTok e Kwai nesses aparelhos. Som audível, Bluetooth e Instagram com login não foram testados.
 
-No iPhone, a versão 1.0 foi enviada para revisão da Apple em 21 de outubro de 2026 e aguarda aprovação, por isso ainda não está na App Store. As imagens usadas na loja foram geradas por ferramenta de imagem, e a nota admite o risco de a Apple pedir capturas reais. O app do iPhone é apenas player, sem baixador, porque a Apple não aprova essa função.
+No iPhone, a versão 1.0 foi aprovada pela Apple e está na App Store desde 29 de outubro de 2026, grátis, nas categorias Música e Entretenimento, para iPhone com iOS 15.1 ou mais recente. O app do iPhone é apenas player, sem baixador, porque a Apple não aprova essa função. A versão para Android não está no Google Play.
 
 ### Perguntas frequentes
 **O XMusic já está na App Store?**
-Ainda não está confirmado. A versão 1.0 para iPhone foi enviada para revisão da Apple em 21 de outubro de 2026 e aguarda aprovação. Enquanto isso, o app não está disponível para o público geral. Assim que houver aprovação, a disponibilidade será divulgada nos canais da VisionX; até lá, não há data confirmada de publicação na loja.
+Sim. O XMusic está na App Store desde 29 de outubro de 2026, grátis, para iPhone com iOS 15.1 ou mais recente, e a versão atual é a 1.0. Para baixar, use o botão Baixar para iPhone desta página, que abre a página do app na loja, ou procure XMusic na App Store.
 
 **O XMusic baixa músicas no iPhone?**
 Não. A versão para iPhone é somente um player: toca as músicas que você importa. A função de baixar áudio existe apenas na versão para Android, que hoje é instalada manualmente. Essa diferença existe porque a Apple não aprova aplicativos com essa função, e por isso a versão para iPhone foi feita apenas como reprodutor.
@@ -860,65 +860,67 @@ Segundo a política de privacidade, não. O app não cria conta, não coleta dad
 Escreva para visionxma@gmail.com com dúvidas, problemas ou sugestões. O atendimento é em português. A página de suporte e privacidade fica em xmusic-app.pages.dev. A resposta é dada em português, e a página também reúne a política de privacidade completa do aplicativo, com data de atualização.
 
 **Existe versão para Android?**
-Sim, uma versão para Android com biblioteca completa, equalizador, letras, backup e aba Baixar. Hoje ela é instalada manualmente, sem publicação em loja, e tem limites conhecidos em alguns aparelhos. Ela é voltada a quem usa Android e inclui, além do player, recursos como letras, backup e restauração, widget e integração com Android Auto.
+Sim, uma versão para Android com biblioteca completa, equalizador, letras, backup e aba Baixar. Hoje ela é instalada manualmente, porque não está no Google Play, e tem limites conhecidos em alguns aparelhos. Ela é voltada a quem usa Android e inclui, além do player, recursos como letras, backup e restauração, widget e integração com Android Auto.
 
 ---
 
 ## Bíblia Sagrada: Dia e Noite
 Endereço: https://visionxma.com/produtos/biblia/
 
-Bíblia Sagrada: Dia e Noite é um app de Bíblia para iPhone com dois rituais diários: a palavra da manhã e o fechar o dia à noite. É gratuito, sem compras, e ainda aguarda aprovação da Apple.
+Bíblia Sagrada: Dia e Noite é o app de Bíblia da VisionX para iPhone, com dois rituais diários: a palavra da manhã e o salmo para fechar o dia à noite. Está na App Store desde 6 de novembro de 2026, grátis, sem anúncios e sem compras.
 
 ### Uma Bíblia com dois momentos no dia
-Bíblia Sagrada: Dia e Noite é um aplicativo para iPhone que organiza a leitura em dois momentos curtos. Pela manhã, a pessoa recebe a palavra de hoje; à noite, fecha o dia com um salmo. O subtítulo previsto para a App Store resume o espírito: palavra de manhã, paz à noite. O app é gratuito, sem compras e sem anúncios, e ainda aguarda aprovação da Apple.
+Bíblia Sagrada: Dia e Noite é um aplicativo para iPhone que organiza a leitura em dois momentos curtos. Pela manhã, a pessoa recebe a palavra de hoje; à noite, fecha o dia com um salmo. O subtítulo na App Store resume o conteúdo: versículo, devocional e oração. O app é gratuito, sem compras e sem anúncios, e está na loja desde 6 de novembro de 2026.
 
-O texto promocional previsto para a loja diz que se começa o dia com uma palavra e se fecha com um salmo, com um minuto de manhã e três à noite. A categoria principal prevista é Livros, com Estilo de vida como secundária. Como o aplicativo ainda não foi aprovado, esses textos são planos de publicação e podem mudar até o lançamento.
+Na App Store, o app aparece nas categorias Livros e Referência e se apresenta como uma Bíblia Sagrada completa e offline, com versículo do dia, devocional e oração guiada de manhã e à noite, planos de leitura bíblica e desafios com amigos. A loja resume a proposta numa frase: poucos minutos, e o hábito de ler a Bíblia fica leve.
 
-### A palavra de hoje
+### A palavra da manhã
 A tela Hoje apresenta primeiro o bloco Palavra de hoje, com um versículo e uma pergunta para levar durante o dia. O rótulo Para levar no dia indica a pergunta, e a referência do versículo aparece no rodapé do cartão. Quando a pessoa toca para levar a palavra, o cartão passa a mostrar Você levou esta palavra e o aviso Levada hoje.
 
-O ritual da manhã leva cerca de um minuto, segundo o texto da loja. A proposta é que o versículo e a pergunta acompanhem a pessoa em vez de funcionarem como uma leitura isolada. A estrutura em cartões separa o que é da manhã e o que é da noite, de modo que a tela Hoje mostra o estado de cada ritual no dia corrente.
+Segundo a descrição da loja, a manhã traz o versículo do dia, um devocional curto e uma oração guiada. A pessoa também pode dizer como está, por exemplo ansiosa, cansada ou grata, e receber um versículo para esse momento. A leitura guiada junta a palavra, uma oração curta e uma pergunta em cerca de 2 minutos, e o texto pode ser ouvido em voz alta.
 
 ### Fechar o dia
-À noite, o bloco Fechar o dia propõe a leitura de um salmo, com a referência acompanhada do indicativo à noite. Quem já levou a palavra de manhã vê a indicação De manhã você levou, e quem não levou vê a Pergunta do dia. A pessoa é convidada a responder Como foi o seu dia?, escolhendo entre opções de sentimento como Em paz e Difícil.
+À noite, o bloco Fechar o dia propõe a leitura de um salmo, com o devocional da noite e uma oração para encerrar o dia. A pergunta da manhã volta para a pessoa pensar em como foi o dia, e ela responde escolhendo entre opções de sentimento, como Em paz e Difícil. Depois da escolha, o ritual se completa com o aviso Dia entregue.
 
-Depois da escolha, o ritual se completa com o aviso Dia entregue. A descrição da loja resume esse momento como a hora de encerrar o dia com um salmo e rever a pergunta da manhã. O fechamento noturno leva cerca de três minutos, segundo o texto promocional, e usa o mesmo princípio da manhã: um gesto curto e repetível, em vez de uma leitura longa.
+O fechamento do dia também pode ser acompanhado na tela de bloqueio do iPhone, com a atividade ao vivo, segundo a descrição da App Store. O princípio é o mesmo da manhã: um gesto curto e repetível, em vez de uma leitura longa. Para quem escolhe a tradição católica, o app traz ainda a liturgia do dia.
 
-### Dias seguidos e lembretes
-O app acompanha quantos dias seguidos a pessoa cumpriu os rituais. Quando há sequência, a tela Hoje mostra o número de dias seguidos, e, quando não há, convida a começar hoje. Esse contador funciona como estímulo discreto ao hábito, sem ranking nem comparação com outras pessoas, já que o app não pede conta nem identificação para ser usado. O contador é uma ferramenta de constância, não de cobrança.
+### Planos de leitura, sequência e amigos
+Os planos de leitura bíblica seguem um dia de cada vez, com o progresso guardado e um cartão de conclusão no fim de cada dia. Entre eles estão Salmos em 7 dias, Provérbios em 30, o Evangelho de João em 21 e o Novo Testamento em 90. O app acompanha a sequência de dias seguidos, mostrada como uma chama, com marcos pelo caminho e selos de conquista.
 
-Os lembretes são avisos locais em dois horários fixos: às 7h, com o título Palavra de hoje, e às 22h, com o título Fechar o dia. Em Ajustes, a opção Lembretes diários permite ligar e desligar quando quiser. O app não usa notificações enviadas por servidor, o que dispensa a permissão de push e mantém a configuração restrita ao próprio aparelho.
+No desafio com amigos, um grupo lê o mesmo plano: quem cria o desafio escolhe a capa e convida por link, e todos acompanham os dias de cada um. A aba Amigos tem ranking entre amigos, a lista de quem já leu junto e o perfil de cada um, visível só entre amigos. Cutucadas e avisos de amigos chegam só para quem quiser, e é possível bloquear ou denunciar qualquer pessoa.
+
+A versão 1.4.0, publicada em 22 de novembro de 2026, trouxe avisos para salvar a chama ao longo do dia, só se a pessoa ainda não leu, com a hora de dormir escolhida por ela. Os lembretes são opcionais: um aviso de manhã e outro à noite, nos horários que a pessoa escolher, e tudo pode ser desligado em Ajustes.
 
 ### Bíblia completa, sem internet
-A aba Bíblia permite ler os 66 livros, com navegação por capítulos e botão para avançar ao próximo. O texto fica no aparelho, de modo que a leitura funciona sem internet, e o tamanho da letra é ajustável, segundo a descrição prevista para a loja. O app também segue a aparência do iPhone, em modo claro ou escuro, conforme a configuração do sistema. Essa escolha reforça a ideia de um aplicativo para o dia a dia.
+A Bíblia do app traz 8 traduções em 6 idiomas: português, inglês, espanhol, francês, alemão e italiano. Todas ficam no aparelho, de modo que a leitura funciona sem internet. A letra é ajustável e há modo noite. Durante a leitura, a pessoa marca versículos com cores, escreve notas e organiza coleções, para voltar depois a um trecho sem copiar o texto para outro aplicativo.
 
-Durante a leitura, um toque em um versículo o marca. A aba Marcados reúne os versículos guardados e, quando está vazia, explica que é preciso tocar em um versículo durante a leitura para guardá-lo ali. Cada marcação pode ser removida. É um recurso pensado para quem quer voltar depois a um trecho, sem copiar o texto para outro aplicativo. Assim, a leitura segue o ritmo de cada pessoa.
+O app também tem widgets com o versículo do dia na tela inicial e na tela de bloqueio, e cartões de versículo, de sequência e de conclusão, com foto, para compartilhar no story ou no feed. Há ainda a busca de igrejas cristãs perto de você num mapa, com raio de 1 a 10 km. A localização é opcional e só é pedida quando essa tela é aberta.
 
 ### Texto, licença e privacidade
-O texto bíblico é o da Bíblia Livre, conhecida pela sigla BLIVRE, publicada sob a licença CC BY. Por isso, o crédito aparece em Ajustes e consta na descrição prevista para a App Store, com a atribuição aos autores. A escolha da versão foi deliberada: outras versões digitais disponíveis têm licença de uso não comercial, incompatível com a distribuição planejada para o app.
+O texto bíblico em português é o da Bíblia Livre, conhecida pela sigla BLIVRE, publicada sob a licença CC BY. Por isso, o crédito aparece no app e na descrição da App Store, com a atribuição aos autores. Nos outros idiomas, o app usa versões em domínio público, como a King James e a Berean Standard Bible em inglês e a Reina-Valera 1909 em espanhol.
 
-Sobre dados, o texto da loja diz que o app não pede conta, e-mail nem telefone, e que os dados ficam só no aparelho. Em Ajustes, o item Dados guardados neste iPhone reforça essa informação. A política de privacidade ainda precisa ser publicada como parte das etapas finais do lançamento, e esse documento é exigido pela loja antes da aprovação.
+A conta é opcional: a leitura funciona toda sem ela, e sem conta os dados ficam só no iPhone. Com a conta, feita com o Entrar com a Apple, a pessoa ganha cópia na nuvem, desafios e amigos, e pode apagar a conta e os dados quando quiser, dentro do app. Segundo a descrição da loja, o app não tem anúncios, não faz rastreamento e não vende nada dentro dele.
 
-### Estado do projeto
-O aplicativo é apenas para iPhone: o iPad foi deixado de fora de propósito, para não exigir imagens e revisão específicas. O identificador é br.visionx.bibliasagrada e a versão atual é a 1.0.0. Na tela do aparelho, o nome é Bíblia Sagrada, enquanto o nome completo, Bíblia Sagrada: Dia e Noite, é o da loja, porque o nome simples já existe na App Store.
+### Disponibilidade e versão
+O app está na App Store desde 6 de novembro de 2026, grátis, para iPhone com iOS 15.1 ou mais recente. A versão atual é a 1.4.0, e o identificador é br.visionx.bibliasagrada. Na loja, o nome completo é Bíblia Sagrada: Dia e Noite, porque o nome simples já existe na App Store. Para baixar, basta usar o botão Baixar para iPhone desta página, que abre a página do app na loja.
 
-Ainda faltam etapas de publicação: a chave própria do App Store Connect, as imagens da loja, a finalização do texto da loja e a política de privacidade. O aplicativo aguarda aprovação da Apple e, portanto, não está disponível para download. Não há data de lançamento confirmada, e as informações aqui descritas refletem o estado do projeto na data da consulta.
+O app não tem versão no Google Play: hoje ele existe apenas para iPhone. As informações desta página foram conferidas na página pública do app na App Store e na API pública da Apple em 14 de dezembro de 2026, e podem mudar a cada nova versão publicada na loja.
 
 ### Perguntas frequentes
 **O app já está na App Store?**
-Não. O Bíblia Sagrada: Dia e Noite ainda aguarda aprovação da Apple e não está disponível para download. As etapas de publicação, como imagens da loja e política de privacidade, ainda estão sendo concluídas. Quando for aprovado, o plano é que o app seja gratuito e sem compras, mas não há data de lançamento confirmada neste momento.
+Sim. O Bíblia Sagrada: Dia e Noite está na App Store desde 6 de novembro de 2026, grátis, para iPhone com iOS 15.1 ou mais recente, e a versão atual é a 1.4.0. Para baixar, use o botão Baixar para iPhone desta página, que abre a página do app na loja, ou procure o nome na App Store.
 
 **O app é gratuito?**
-Sim. A proposta é que o app seja grátis, sem compras dentro dele, e disponível apenas para iPhone. Não há versão para Android prevista nas informações do projeto. O texto bíblico utilizado tem licença que permite uso mediante crédito, e o app não prevê cobrança de nenhum tipo, nem assinatura nem compras internas.
+Sim. O app é grátis na App Store, sem compras, sem assinatura e sem anúncios. A conta é opcional: a leitura funciona toda sem ela, e quem entra com a Apple ganha cópia na nuvem, desafios e amigos. Hoje o app existe apenas para iPhone e não tem versão no Google Play.
 
 **Qual versão da Bíblia o app usa?**
-Usa a Bíblia Livre, conhecida pela sigla BLIVRE, com licença CC BY. O crédito aparece na tela de Ajustes e deve constar também na descrição da App Store, como exige a licença. Essa licença foi escolhida justamente para permitir a distribuição gratuita, com o texto devidamente atribuído à sua origem dentro do aplicativo.
+Em português, a Bíblia Livre, conhecida pela sigla BLIVRE, com licença CC BY, e o crédito aparece no app e na descrição da App Store. Ao todo são 8 traduções em 6 idiomas, todas guardadas no aparelho, e as dos outros idiomas, como a King James e a Reina-Valera 1909, estão em domínio público.
 
 **Quais são os dois rituais?**
-Pela manhã, a palavra de hoje, com lembrete às 7h. À noite, fechar o dia, lendo o salmo da noite, com lembrete às 22h. Os horários dos lembretes são fixos. A ideia é uma rotina curta e constante, sem exigir longas sessões de leitura, ajudando o leitor a criar o hábito ao longo do tempo.
+Pela manhã, a palavra de hoje: versículo do dia, devocional curto e oração guiada. À noite, fechar o dia: um salmo, o devocional da noite e uma oração, com a pergunta da manhã de volta. Os lembretes são opcionais, um de manhã e outro à noite, nos horários que você escolher em Ajustes.
 
-**Quais telas o app tem?**
-Hoje, Bíblia, Marcados e Ajustes. Hoje reúne os rituais do dia, Bíblia traz o texto, Marcados guarda o que você separou e Ajustes concentra as configurações e o crédito do texto. O visual segue o padrão do iPhone, e o aplicativo foi desenvolvido apenas para esse aparelho, sem versão prevista para outras plataformas.
+**Preciso criar conta para usar?**
+Não. A conta é opcional e a leitura funciona toda sem ela; sem conta, os seus dados ficam só no iPhone. Com o Entrar com a Apple, você ganha cópia na nuvem, desafios e amigos, e pode apagar a conta e os dados quando quiser, dentro do próprio app, sem pedir a ninguém.
 
 ---
 

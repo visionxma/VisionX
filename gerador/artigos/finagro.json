@@ -1,6 +1,6 @@
 {
  "slug": "finagro",
-  "atualizado": "2026-11-02",
+ "atualizado": "2026-12-14",
  "nome": "FINAGRO",
  "titulo_artigo": "Gestão rural no celular: rebanho, lavoura e caixa da fazenda",
  "resumo": "Conheça o FINAGRO, app de gestão rural para fazenda e sítio: rebanho, lavoura, fluxo de caixa, GTA e LCDPR, com lançamento até sem sinal. Plano Campo grátis.",
@@ -52,7 +52,7 @@
    "h2": "Lavoura, equipe, mercado e planos",
    "paragrafos": [
     "Para quem planta, o app tem safras, talhões, caderno de campo, custo por hectare, chuva do pluviômetro e colheita com o comprador, além de área por GPS, máquinas e manutenção, estoque de insumos e clima da fazenda. Para converter a área, o site responde [quantos metros tem um hectare](https://finagro.app/quantos-metros-tem-um-hectare) e calcula [alqueire em hectare](https://finagro.app/alqueire-em-hectare). A equipe entra com papel e permissão: no plano Campo são 5 pessoas. No mercado, há a cotação do boi gordo pela CONAB, notícias do agro, marketplace de animais, simulador de crédito do Pronaf e o assistente FINAGRO AI.",
-    "O plano Campo é grátis para sempre: até 3 fazendas, 5 pessoas e 1.000 animais com ficha, com todas as funções. Essencial custa R$ 59,90 por mês ou R$ 599 por ano (6 fazendas, 10 pessoas, 5.000 animais); Profissional, R$ 149,90 ou R$ 1.499 (15 fazendas, 30 pessoas, 25.000 animais); Avançado, R$ 299,90 ou R$ 2.999 (50 fazendas, 100 pessoas, animais sem limite). O Empresarial parte de R$ 699 por mês. O aplicativo está na Google Play para Android; no iPhone, no tablet e no computador, funciona pelo navegador em app.finagro.app."
+    "O plano Campo é grátis para sempre: até 3 fazendas, 5 pessoas e 1.000 animais com ficha, com todas as funções. Essencial custa R$ 59,90 por mês ou R$ 599 por ano (6 fazendas, 10 pessoas, 5.000 animais); Profissional, R$ 149,90 ou R$ 1.499 (15 fazendas, 30 pessoas, 25.000 animais); Avançado, R$ 299,90 ou R$ 2.999 (50 fazendas, 100 pessoas, animais sem limite). O Empresarial parte de R$ 699 por mês. O aplicativo está na App Store para iPhone, desde 31 de outubro de 2026, e no Google Play para Android; no tablet e no computador, funciona pelo navegador em app.finagro.app."
    ]
   }
  ],
@@ -109,7 +109,7 @@
   },
   {
    "titulo": "Celular e computador",
-   "texto": "App Android e acesso pelo navegador no iPhone e no PC."
+   "texto": "App para iPhone e Android, e acesso pelo navegador no PC."
   },
   {
    "titulo": "Equipe com permissões",
@@ -127,7 +127,7 @@
   },
   {
    "p": "Tem para iPhone?",
-   "r": "O aplicativo de celular está na Play Store, para Android. No iPhone, no tablet e no computador, o FINAGRO funciona pelo navegador em app.finagro.app, com a mesma conta e os mesmos dados."
+   "r": "Sim. O FINAGRO está na App Store desde 31 de outubro de 2026, grátis para baixar, com o nome Finagro: Pecuária e Lavoura. No Android, o app está no Google Play. No tablet e no computador, funciona pelo navegador em app.finagro.app, com a mesma conta e os mesmos dados."
   },
   {
    "p": "O FINAGRO emite a GTA?",

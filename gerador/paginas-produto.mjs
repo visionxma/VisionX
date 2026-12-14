@@ -9,7 +9,7 @@ import { moldeDoProduto, publicarAtivos, corpoComMolde } from './moldes.mjs';
 
 // HOJE: data da home, do llms.txt e do sitemap da home. Página de produto usa a data do PRÓPRIO artigo
 // ("atualizado" no JSON) e cai em DATA_BASE se o artigo não mudou: assim o "Atualizado em" não mente nas outras.
-export const HOJE = '2026-11-02';
+export const HOJE = '2026-12-14';
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 export const extenso = (d) => { const [a, m, dia] = d.split('-').map(Number); return `${dia} de ${MESES[m - 1]} de ${a}`; };
 export const HOJE_EXTENSO = extenso(HOJE);
@@ -31,15 +31,26 @@ ${bloco}
 </section>`;
 }
 
-// Apps na App Store (conta VisionX CO; conferido na API pública da Apple em 09/11/2026): botão "Baixar para iPhone" na página do produto,
-// junto da chamada principal. Produto sem app publicado não entra aqui (HotelGestão, ConstruSoft, AdvoGestão, Seu Plantão...).
-const IOS = {
-  frox: 'https://apps.apple.com/br/app/frox-motorista/id6823243616',
-  finagro: 'https://apps.apple.com/br/app/finagro/id6827268381',
-  softpay: 'https://apps.apple.com/br/app/softpay-pdv/id6829463542',
-  biblia: 'https://apps.apple.com/br/app/b%C3%ADblia-sagrada-dia-e-noite/id6826437031',
-  xmusic: 'https://apps.apple.com/br/app/xmusic/id6825472943',
+// Apps nas lojas (conta VisionX CO, artistId 6823243618; conferido na API pública da Apple e nas páginas públicas do Google Play
+// em 14/12/2026): botão "Baixar para iPhone" na página do produto, junto da chamada principal, e a meta apple-itunes-app (faixa
+// do Safari). O endereço é o canônico da Apple (o curto de antes respondia 301). Produto sem app publicado não entra aqui
+// (HotelGestão, ConstruSoft, AdvoGestão, Seu Plantão...). App novo na loja entra aqui e no texto do artigo na mesma rodada.
+const LOJAS = {
+  frox: { ios: '6823243616', iosUrl: 'https://apps.apple.com/br/app/frox-motorista/id6823243616', android: 'https://play.google.com/store/apps/details?id=com.alexandre.henriquex.frotas' },
+  finagro: { ios: '6827268381', iosUrl: 'https://apps.apple.com/br/app/finagro-pecu%C3%A1ria-e-lavoura/id6827268381', android: 'https://play.google.com/store/apps/details?id=com.raykkony.fblogin' },
+  softpay: { ios: '6829463542', iosUrl: 'https://apps.apple.com/br/app/softpay-pdv-estoque-e-fiado/id6829463542' },
+  biblia: { ios: '6826437031', iosUrl: 'https://apps.apple.com/br/app/b%C3%ADblia-sagrada-dia-e-noite/id6826437031', categoria: 'ReferenceApplication' },
+  xmusic: { ios: '6825472943', iosUrl: 'https://apps.apple.com/br/app/xmusic/id6825472943', categoria: 'MultimediaApplication' },
 };
+const IOS = Object.fromEntries(Object.entries(LOJAS).map(([k, v]) => [k, v.iosUrl]));
+// sistema operacional e download do SoftwareApplication: site (Web) + as lojas em que o app está; app sem site é só da loja
+const ldLojas = (p) => {
+  const l = LOJAS[p.slug];
+  if (!l) return { operatingSystem: 'Web' };
+  const so = [...(p.estado === 'app' ? [] : ['Web']), 'iOS', ...(l.android ? ['Android'] : [])];
+  return { operatingSystem: so.join(', '), downloadUrl: l.android ? [l.iosUrl, l.android] : l.iosUrl, ...(l.categoria ? { applicationCategory: l.categoria } : {}) };
+};
+export const metaIos = (p) => LOJAS[p.slug] ? `<meta name="apple-itunes-app" content="app-id=${LOJAS[p.slug].ios}">` : '';
 const FONE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 // Põe o botão logo depois do 1º botão "Acessar <produto>" da página (serve ao corpo padrão e ao vestido num molde).
 export function comBotaoIos(html, p) {
@@ -163,8 +174,8 @@ export async function gerarPaginas({ topo, rodape, footerHtml, produtos, siteDir
         { '@type': 'ListItem', position: 1, name: 'VisionX', item: SITE_URL + '/' },
         { '@type': 'ListItem', position: 2, name: grupoNome, item: SITE_URL + (p.grupo === 'gestao' ? '/#sistemas' : '/#ferramentas') },
         { '@type': 'ListItem', position: 3, name: p.nome, item: SITE_URL + caminho } ] },
-      { '@type': 'SoftwareApplication', name: p.nome, description: p.resumo, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: p.url || SITE_URL + caminho, publisher: { '@id': ORG_ID },
-        ...(oferta ? { offers: { '@type': 'Offer', price: oferta.preco, priceCurrency: oferta.moeda } } : {}) },
+      { '@type': 'SoftwareApplication', name: p.nome, description: p.resumo, applicationCategory: 'BusinessApplication', ...ldLojas(p), url: p.url || SITE_URL + caminho, publisher: { '@id': ORG_ID },
+        ...(oferta ? { offers: { '@type': 'Offer', price: oferta.preco, priceCurrency: oferta.moeda } } : p.estado === 'app' && LOJAS[p.slug] ? { offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' } } : {}) },
       ...(art ? [{ '@type': 'Article', headline: art.titulo_artigo, description: desc, inLanguage: 'pt-BR', author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, datePublished: art.publicado || DATA_BASE, dateModified: data, mainEntityOfPage: SITE_URL + caminho, image: ogDe(p) }] : []),
       ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })) }] : [])
     ] };
@@ -257,6 +268,7 @@ ${outros.length ? `<section class="vxp-sec" id="outros"><div class="padding-glob
 
     const V = ' w-variant-b70328b2-1dfd-ba7a-c1d1-5c2a5b388d0d';
     let topoPagina = trocaMeta(topo, { titulo, desc, caminho, imagem: ogDe(p), ld });
+    if (metaIos(p)) topoPagina = topoPagina.replace('</head>', metaIos(p) + '\n</head>');
     if (ativosMolde) topoPagina = topoPagina.replace('</head>', `${ativosMolde.css ? `<link rel="stylesheet" href="${ativosMolde.css}">\n` : ''}${ativosMolde.js ? `<script src="${ativosMolde.js}" defer></script>\n` : ''}</head>`);
     for (const [de, para] of [['class="navbar"', `class="navbar${V}"`], ['class="padding-global is-navbar"', `class="padding-global is-navbar${V}"`], ['class="navbar_logo-link w-inline-block"', `class="navbar_logo-link w-inline-block${V}"`], ['class="navbar_logo"', `class="navbar_logo${V}"`], ['class="nav_mobile"', `class="nav_mobile${V}"`], ['class="navbar_list"', `class="navbar_list${V}"`]]) {
       if (!topoPagina.includes(de)) throw new Error('barra: não achei ' + de);
