@@ -1,15 +1,16 @@
 {
  "slug": "xmusic",
+ "atualizado": "2026-12-14",
  "nome": "XMusic",
  "titulo_artigo": "XMusic: app de música para ouvir suas faixas, sem ruído",
- "resumo": "O XMusic é o app de música da VisionX: toque suas músicas, monte playlists e favoritas e use fila e timer. No iPhone, sem conta e sem coleta de dados.",
- "lede": "O XMusic é o app de música da VisionX, com o lema Sua música, sem ruído. No iPhone, ele toca as músicas que você importa, sem conta e sem coletar dados pessoais.",
+ "resumo": "O XMusic é o app de música da VisionX, grátis na App Store: toque suas músicas, monte playlists e favoritas e use fila e timer, sem conta e sem coleta de dados.",
+ "lede": "O XMusic é o app de música da VisionX, com o lema Sua música, sem ruído. Está na App Store desde 29 de outubro de 2026, grátis para iPhone, e toca as músicas que você importa, sem conta e sem coletar dados pessoais.",
  "secoes": [
   {
    "h2": "Duas versões, um mesmo propósito",
    "paragrafos": [
     "O XMusic é o app de música da VisionX e existe em duas versões com propósitos próximos. A versão para iPhone é um reprodutor que toca as músicas que a pessoa importa. A versão para Android, além de tocar, inclui uma aba para baixar áudio. O lema que aparece no app do iPhone resume a proposta: sua música, sem ruído, com uma interface pensada para ouvir sem distrações.",
-    "A versão do iPhone foi desenvolvida com Expo e React Native e tem o identificador br.visionx.xmusic. A de Android usa o mesmo identificador e chegou à versão 3.0, antes chamada Toada e depois renomeada para XMusic em 21 de outubro de 2026. Segundo a nota do projeto, o app de Android é instalado à mão, sem publicação em loja, e o de iPhone aguarda a revisão da Apple."
+    "A versão do iPhone foi desenvolvida com Expo e React Native e tem o identificador br.visionx.xmusic. A de Android usa o mesmo identificador e chegou à versão 3.0, antes chamada Toada e depois renomeada para XMusic em 21 de outubro de 2026. Segundo a nota do projeto, o app de Android é instalado à mão, sem publicação em loja. O de iPhone foi aprovado pela Apple e está na App Store desde 29 de outubro de 2026."
    ]
   },
   {
@@ -29,7 +30,7 @@
   {
    "h2": "Reprodução, fila e timer",
    "paragrafos": [
-    "O player oferece o controle de repetição, que alterna entre três estados: sem repetir, repetir tudo e repetir uma faixa. Há também uma fila de reprodução, que define o que toca em seguida, e um timer para dormir. Ao acioná-lo, o app pergunta quando parar a música, e uma das opções é parar no fim da faixa atual. Outra opção permite desligar o timer.",
+    "O player oferece o controle de repetição, que alterna entre três estados: sem repetir, repetir tudo e repetir uma faixa. Há também uma fila de reprodução, que define o que toca em seguida, e um timer para dormir. Ao acioná-lo, o app pergunta quando parar a música, e uma das opções é parar no fim da faixa atual. Outra opção permite desligar o timer. Segundo a descrição da App Store, o player em tela cheia também tem controles na tela de bloqueio, modo aleatório e velocidade de reprodução, e a biblioteca tem busca.",
     "Esses recursos atendem ao uso noturno e ao uso durante deslocamentos, em que o aparelho fica no bolso e o controle precisa ser rápido. A tela de Ajustes tem a seção Aparência e reprodução, que reúne preferências do player. As preferências, assim como as músicas, playlists e favoritas, ficam guardadas apenas no aparelho, segundo a política de privacidade publicada pelo projeto."
    ]
   },
@@ -48,10 +49,10 @@
    ]
   },
   {
-   "h2": "Limites conhecidos e estado atual",
+   "h2": "Limites conhecidos e disponibilidade",
    "paragrafos": [
     "A nota do projeto registra limites medidos no Android. O YouTube falhou na rede doméstica do desenvolvedor, com pedido de confirmação de que não é robô. Em aparelhos com páginas de memória de 16 KB, o conversor de áudio não abre, e o app usa um plano alternativo sem conversão, o que impede o download de TikTok e Kwai nesses aparelhos. Som audível, Bluetooth e Instagram com login não foram testados.",
-    "No iPhone, a versão 1.0 foi enviada para revisão da Apple em 21 de outubro de 2026 e aguarda aprovação, por isso ainda não está na App Store. As imagens usadas na loja foram geradas por ferramenta de imagem, e a nota admite o risco de a Apple pedir capturas reais. O app do iPhone é apenas player, sem baixador, porque a Apple não aprova essa função."
+    "No iPhone, a versão 1.0 foi aprovada pela Apple e está na App Store desde 29 de outubro de 2026, grátis, nas categorias Música e Entretenimento, para iPhone com iOS 15.1 ou mais recente. O app do iPhone é apenas player, sem baixador, porque a Apple não aprova essa função. A versão para Android não está no Google Play."
    ]
   }
  ],
@@ -118,7 +119,7 @@
  "faq": [
   {
    "p": "O XMusic já está na App Store?",
-   "r": "Ainda não está confirmado. A versão 1.0 para iPhone foi enviada para revisão da Apple em 21 de outubro de 2026 e aguarda aprovação. Enquanto isso, o app não está disponível para o público geral. Assim que houver aprovação, a disponibilidade será divulgada nos canais da VisionX; até lá, não há data confirmada de publicação na loja."
+   "r": "Sim. O XMusic está na App Store desde 29 de outubro de 2026, grátis, para iPhone com iOS 15.1 ou mais recente, e a versão atual é a 1.0. Para baixar, use o botão Baixar para iPhone desta página, que abre a página do app na loja, ou procure XMusic na App Store."
   },
   {
    "p": "O XMusic baixa músicas no iPhone?",
@@ -134,10 +135,12 @@
   },
   {
    "p": "Existe versão para Android?",
-   "r": "Sim, uma versão para Android com biblioteca completa, equalizador, letras, backup e aba Baixar. Hoje ela é instalada manualmente, sem publicação em loja, e tem limites conhecidos em alguns aparelhos. Ela é voltada a quem usa Android e inclui, além do player, recursos como letras, backup e restauração, widget e integração com Android Auto."
+   "r": "Sim, uma versão para Android com biblioteca completa, equalizador, letras, backup e aba Baixar. Hoje ela é instalada manualmente, porque não está no Google Play, e tem limites conhecidos em alguns aparelhos. Ela é voltada a quem usa Android e inclui, além do player, recursos como letras, backup e restauração, widget e integração com Android Auto."
   }
  ],
  "fontes": [
+  "https://apps.apple.com/br/app/xmusic/id6825472943",
+  "https://itunes.apple.com/lookup?id=6825472943&country=br",
   "/Users/alexandrehenrique/Memoria/assuntos/musica-app.md",
   "/Users/alexandrehenrique/Projetos/xmusic-ios/App.js",
   "/Users/alexandrehenrique/Projetos/xmusic-ios/site/index.html",

@@ -1,6 +1,6 @@
 {
  "slug": "softpay",
-  "atualizado": "2026-11-02",
+ "atualizado": "2026-12-14",
  "nome": "SoftPay",
  "titulo_artigo": "Sistema para loja: PDV, estoque, fiado e lucro real",
  "resumo": "Sistema de gestão para loja com PDV, estoque que baixa sozinho, fiado com lembrete no WhatsApp, NFC-e e lucro real. Conheça o SoftPay ERP Completo.",
@@ -130,7 +130,7 @@
   },
   {
    "p": "Preciso instalar alguma coisa?",
-   "r": "Não. O SoftPay abre no navegador do celular e do computador. Se quiser, é possível instalar como aplicativo. O caixa funciona com leitor de código de barras, e a loja online recebe pedidos com Pix."
+   "r": "Não. O SoftPay abre no navegador do celular e do computador. Se quiser, é possível instalar como aplicativo, e no iPhone há o app SoftPay PDV: Estoque e Fiado, grátis para baixar na App Store. O caixa funciona com leitor de código de barras, e a loja online recebe pedidos com Pix."
   },
   {
    "p": "Posso cancelar ou pedir reembolso?",

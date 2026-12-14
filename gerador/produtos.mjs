@@ -106,12 +106,12 @@ export const produtos = [
   {
     slug: 'xmusic', nome: 'XMusic', grupo: 'ferramentas', setor: 'Música', estado: 'app',
     url: null, icone: 'xmusic.png', captura: null, cor: '#9333ea',
-    resumo: 'Aplicativo de música.', texto: 'Aplicativo de música da VisionX, para celular.', pontos: ['Aplicativo para celular']
+    resumo: 'Aplicativo de música para iPhone, grátis na App Store.', texto: 'Aplicativo de música da VisionX, na App Store desde 29 de outubro de 2026: toca as músicas que você importa, sem conta e sem rastreio.', pontos: ['Grátis na App Store', 'Para iPhone', 'Sem conta e sem rastreio']
   },
   {
     slug: 'biblia', nome: 'Bíblia Sagrada: Dia e Noite', grupo: 'ferramentas', setor: 'Leitura e rotina', estado: 'app',
     url: null, icone: 'biblia.png', captura: null, cor: '#b45309',
-    resumo: 'Aplicativo de iPhone com rituais de manhã e de noite.', texto: 'Aplicativo de iPhone, gratuito, com a leitura da Bíblia organizada em rituais de manhã e de noite. Aguardando aprovação da Apple.', pontos: ['Para iPhone', 'Grátis', 'Rituais de manhã e de noite']
+    resumo: 'Aplicativo de iPhone com rituais de manhã e de noite.', texto: 'Aplicativo de iPhone, gratuito, com a leitura da Bíblia organizada em rituais de manhã e de noite. Na App Store desde 6 de novembro de 2026.', pontos: ['Grátis na App Store', 'Para iPhone', 'Rituais de manhã e de noite']
   },
   {
     slug: 'api-nota-fiscal', nome: 'API de Nota Fiscal', grupo: 'ferramentas', setor: 'Fiscal para desenvolvedores', estado: 'dev',

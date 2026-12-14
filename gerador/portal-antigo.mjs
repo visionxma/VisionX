@@ -143,6 +143,8 @@ h = h.replace(/\u0000(\d+)\u0000/g, (_, i) => guarda[+i]);
 trocaRe(/<script type="application\/ld\+json">\{"@context": "https:\/\/schema\.org", "@graph".*?<\/script>/s, `<script type="application/ld+json">${JSON.stringify(ld)}</script>`);
 trocaRe(/<script type="application\/ld\+json">\s*\{\s*"@context": "https:\/\/schema\.org",\s*"@type": "FAQPage".*?<\/script>/s, '');
 troca('<script src="/assets/vx-offer.js?v=2" defer></script>', '');
+// vx-ux.js mudou em 07/12/2026 (medição sempre) e as páginas passaram a pedir ?v=3; o HTML-base ainda tem ?v=2
+troca('/assets/vx-ux.js?v=2', '/assets/vx-ux.js?v=3', true);
 
 mkdirSync(SITE, { recursive: true });
 
