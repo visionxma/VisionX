@@ -1,0 +1,312 @@
+/* Acabamento VisionX do molde stripe-pagamentos (02/11/2026). Só vale na página VESTIDA (.mx-vestido), nunca na
+   prova: composição, tamanho e espaço são os do Stripe Payments (molde.css); aqui entram a paleta azul do SoftPay e a
+   letra da casa, a hero de tela inteira com o gradiente do Stripe refeito em CSS (o canvas WebGL deles não vem), os
+   vãos dentro do teto (120 px no computador, 72 no celular), as grades do celular (lado a lado, sem rolagem lateral)
+   e as peças que a referência não tem (trilha, palco de prints, artigo, FAQ, "pergunte a uma IA"). */
+
+/* ---------- paleta e letra ---------- */
+.mx-stripe-pagamentos.mx-vestido {
+  --m-fundo: #ffffff;
+  --m-fundo-2: #f4f7fa;
+  --m-superficie: #eaf1f7;
+  --m-superficie-2: #0b2236;
+  --m-borda: #dce5ec;
+  --m-texto: #0a1a28;
+  --m-texto-suave: #46596b;
+  --m-texto-fraco: #5e7083;
+  /* azul de ação do SoftPay: #1A7FD2 escurecido até o branco dar 4,5:1 (par aprovado #1A7FD2 → #0D63B0) */
+  --m-primaria: #0d63b0;
+  --m-primaria-2: #1570bf;
+  --m-sobre-primaria: #ffffff;
+  --m-destaque: #1da1f2;
+  --m-sobre-destaque: #06121f;
+  --m-baixa: #e3f0fb;
+  --m-inv-fundo: #06121f;
+  --m-inv-texto: #ffffff;
+  --mx-nav: 66px;
+  overflow-wrap: anywhere;
+  background: var(--m-fundo);
+}
+@media (max-width: 991px) { .mx-stripe-pagamentos.mx-vestido { --mx-nav: 60px; } }
+/* a sohne-var do Stripe dá lugar à letra da casa; os pesos sobem um degrau porque a Plus Jakarta é mais leve no 300 */
+.mx-stripe-pagamentos.mx-vestido .MktRoot {
+  --fontFamily: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fontWeightLight: 300;
+  --fontWeightNormal: 400;
+  --fontWeightSemibold: 600;
+  --fontWeightBold: 700;
+  --ctaFont: var(--fontWeightSemibold) 15px/1.6 var(--fontFamily);
+}
+/* o gradiente do Stripe (Twilight: anil, lilás, ciano) refeito nos azuis do SoftPay */
+.mx-stripe-pagamentos.mx-vestido .flavor--Twilight {
+  --gradientColorZero: #0c5c9e;
+  --gradientColorOne: #1a7fd2;
+  --gradientColorTwo: #1da1f2;
+  --gradientColorThree: #8fd3ff;
+  --gradientColorZeroTransparent: rgba(12, 92, 158, 0);
+  --gradientColorOneTransparent: rgba(26, 127, 210, 0);
+  --gradientColorTwoTransparent: rgba(29, 161, 242, 0);
+  --gradientColorThreeTransparent: rgba(143, 211, 255, 0);
+}
+
+/* o chassi do portal pinta tag nua (a, h1-h6, p com a letra e o espaçamento dele): dentro do molde essas regras voltam
+   ao padrão com peso (0,0,1), e qualquer regra da referência (sempre com classe) vence */
+:where(.mx-vestido) :is(a, p, h1, h2, h3, h4, h5, h6, span, strong, em, small, button, ul, ol, li, img, nav, section,
+  article, aside, details, summary, figure, figcaption, table, caption, th, td, time, label, input) { all: revert; }
+.mx-vestido :is(h1, h2, h3, h4) { text-wrap: balance; }
+.mx-vestido p { text-wrap: pretty; }
+.mx-vestido img { max-width: 100%; height: auto; }
+.mx-vestido .mx-ico, .mx-vestido .mx-ico * { fill: none !important; }
+.mx-vestido .mx-ico { stroke: currentColor; color: var(--accentColor, var(--m-primaria)); }
+/* as grades do Stripe usam 1fr, que cresce até o min-content do item: tranca na largura disponível */
+.mx-stripe-pagamentos.mx-vestido .ColumnLayout > *, .mx-stripe-pagamentos.mx-vestido .GridLayout > * { min-width: 0; }
+
+/* ---------- vãos entre seções: teto de 120 px (60 + 60) e 72 no celular (36 + 36) ---------- */
+/* a referência traz 128 px por lado e mais a altura do ângulo; aqui o ângulo fica, o respiro cabe no teto */
+.mx-stripe-pagamentos.mx-vestido .Section:not(.mx-hero) {
+  --sectionPaddingTop: 60px;
+  --sectionPaddingBottom: 60px;
+  --sectionAnglePaddingTopBase: 60px;
+  --sectionAnglePaddingBottomBase: 60px;
+}
+/* a faixa inclinada da hero desce sobre o topo dos recursos: no computador o título começa abaixo dela */
+@media (min-width: 48rem) {
+  .mx-stripe-pagamentos.mx-vestido .Section.mx-recursos { --sectionPaddingTop: calc(90px + 15vw - var(--scrollbarWidth, 0px)); }
+}
+@media (max-width: 47.99rem) {
+  .mx-stripe-pagamentos.mx-vestido .Section:not(.mx-hero) {
+    --sectionPaddingTop: 36px;
+    --sectionPaddingBottom: 36px;
+    --sectionAnglePaddingTopBase: 36px;
+    --sectionAnglePaddingBottomBase: 36px;
+  }
+}
+/* seção inclinada: o respiro é a base acima + a altura do ângulo, senão o título entra na diagonal */
+.mx-stripe-pagamentos.mx-vestido .Section.Section--angleTop:not(.mx-hero),
+.mx-stripe-pagamentos.mx-vestido .Section.Section--angleBoth:not(.mx-hero) { --sectionPaddingTop: var(--sectionAnglePaddingTop); }
+.mx-stripe-pagamentos.mx-vestido .Section.Section--angleBottom:not(.mx-hero),
+.mx-stripe-pagamentos.mx-vestido .Section.Section--angleBoth:not(.mx-hero) { --sectionPaddingBottom: var(--sectionAnglePaddingBottom); }
+.mx-stripe-pagamentos.mx-vestido .Section { scroll-margin-top: var(--mx-nav); }
+
+/* ---------- hero: cobre a tela, com o cabeçalho fixo do chassi por cima ---------- */
+.mx-stripe-pagamentos.mx-vestido .mx-hero {
+  --siteHeaderHeight: var(--mx-nav);
+  --sectionMinHeight: 100svh;
+}
+.mx-stripe-pagamentos.mx-vestido .mx-hero > .Section__container { align-items: center; }
+.mx-stripe-pagamentos.mx-vestido .mx-hero .ProductHeroSection__layout { margin-top: var(--mx-nav); }
+/* o gradiente animado (canvas WebGL na referência) vira camadas de gradiente que derivam devagar, com grão */
+.mx-stripe-pagamentos.mx-vestido .mx-hero .Gradient::after { width: 150%; }
+@media (prefers-reduced-motion: no-preference) {
+  .mx-stripe-pagamentos.mx-vestido .mx-hero .Gradient::after { animation: mx-derivar 22s ease-in-out infinite alternate; }
+  @keyframes mx-derivar {
+    from { transform: translateX(-50%) scaleY(1); }
+    to { transform: translateX(-34%) scaleY(1.08); }
+  }
+}
+.mx-stripe-pagamentos.mx-vestido .mx-grao {
+  position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+/* luz da marca no alto da hero, como fundo da própria caixa */
+.mx-stripe-pagamentos.mx-vestido .mx-hero .Section__background {
+  background-image:
+    radial-gradient(55% 60% at 82% 18%, rgba(29, 161, 242, .14), transparent 70%),
+    radial-gradient(40% 50% at 8% 0%, rgba(13, 99, 176, .08), transparent 70%);
+}
+/* legenda da hero: logo do SoftPay + trilha, no lugar do "Sessions 2026" */
+.mx-vestido .mx-legenda { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mx-vestido .mx-logo { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; flex: none; }
+.mx-vestido .mx-trilha { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 600 14px/1.4 var(--fontFamily); color: var(--m-texto-fraco); }
+.mx-vestido .mx-trilha a { color: var(--m-texto-suave); text-decoration: none; padding-block: 12px; margin-block: -12px; }
+.mx-vestido .mx-trilha a:hover { color: var(--m-texto); text-decoration: underline; }
+.mx-vestido .mx-oferta {
+  display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 6px 14px;
+  font: 600 15px/1.3 var(--fontFamily); color: var(--m-texto);
+  background: rgba(255, 255, 255, .72); border: 1px solid var(--m-borda); border-radius: 999px;
+}
+.mx-vestido .mx-oferta::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--m-destaque); box-shadow: 0 0 0 4px rgba(29, 161, 242, .18); }
+
+/* palco: o caixa do SoftPay no cartão do checkout do Stripe, e o carrinho do celular flutuando por cima (prints reais) */
+.mx-stripe-pagamentos.mx-vestido .mx-palco { position: relative; height: auto; padding: 0 0 6% 0; }
+.mx-stripe-pagamentos.mx-vestido .mx-cartao-hero { position: relative; overflow: hidden; background: #fff; }
+.mx-vestido .mx-tela { position: relative; }
+.mx-vestido .mx-tela .mx-print { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+.mx-vestido .mx-flutua {
+  position: absolute; left: -5%; bottom: 0; width: 22%; overflow: hidden; background: #fff; border-radius: 14px;
+}
+.mx-vestido .mx-flutua .mx-print { display: block; width: 100%; height: auto; }
+/* no celular o palco encosta na margem: o carrinho fica dentro da tela, sem ser cortado pela borda */
+@media (max-width: 47.99rem) {
+  .mx-stripe-pagamentos.mx-vestido .mx-flutua { left: 0; width: 26%; border-radius: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mx-vestido .mx-flutua { animation: mx-flutuar 6s ease-in-out infinite; }
+  @keyframes mx-flutuar { 50% { transform: translateY(-10px); } }
+}
+
+/* ---------- recursos: 9 em 3 colunas no computador, 2 no celular com o último fechando a faixa ---------- */
+.mx-stripe-pagamentos.mx-vestido .mx-grade-recursos { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0; }
+@media (max-width: 47.99rem) {
+  .mx-stripe-pagamentos.mx-vestido .mx-grade-recursos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .mx-stripe-pagamentos.mx-vestido .mx-grade-recursos > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .mx-stripe-pagamentos.mx-vestido .mx-grade-recursos .Copy { --paddingLeft: 12px; --paddingRight: 8px; }
+}
+
+/* ---------- motivos (5) ao lado das abas de telas; no celular, 2 colunas e o último fechando a faixa ---------- */
+.mx-stripe-pagamentos.mx-vestido #motivos .ColumnLayout[data-columns="2,2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 899px) {
+  .mx-stripe-pagamentos.mx-vestido #motivos .ColumnLayout[data-columns="2,2"] { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 47.99rem) {
+  .mx-stripe-pagamentos.mx-vestido .mx-motivos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 0; }
+  .mx-stripe-pagamentos.mx-vestido .mx-motivos > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .mx-stripe-pagamentos.mx-vestido .mx-motivos .Copy { --paddingLeft: 12px; --paddingRight: 8px; }
+}
+
+/* ---------- abas de telas: o SegmentedControl do Stripe, sem trilho no celular ---------- */
+.mx-vestido .mx-abas .SegmentedControlButton { min-height: 44px; cursor: pointer; }
+.mx-vestido .mx-painel[hidden] { display: none; }
+.mx-vestido .mx-cartao-telas { overflow: hidden; background: #fff; }
+.mx-vestido .mx-cartao-telas .mx-print { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 845; object-fit: cover; object-position: left top; }
+.mx-vestido .mx-legenda-tela { margin: 0; padding: 12px 16px 14px; font: 500 14px/1.45 var(--fontFamily); color: var(--m-texto-suave); border-top: 1px solid var(--m-borda); }
+@media (prefers-reduced-motion: no-preference) {
+  .mx-vestido .mx-painel:not([hidden]) { animation: mx-entrar .4s cubic-bezier(.22, 1, .36, 1); }
+}
+@media (max-width: 47.99rem) {
+  .mx-stripe-pagamentos.mx-vestido .mx-abas .HorizontalOverflowContainer__track,
+  .mx-stripe-pagamentos.mx-vestido .mx-abas .HorizontalOverflowContainer__items { overflow: visible; width: 100%; }
+  .mx-stripe-pagamentos.mx-vestido .mx-abas .SegmentedControl__buttons {
+    display: grid; grid-template-columns: repeat(var(--abas, 5), minmax(0, 1fr)); gap: 4px; width: 100%;
+  }
+  /* rótulo de duas palavras quebra no espaço ("Loja / online"), nunca no meio da palavra nem encostando no vizinho */
+  .mx-stripe-pagamentos.mx-vestido .mx-abas .SegmentedControlButton { padding-inline: 2px; font-size: 12.5px; line-height: 1.15; letter-spacing: -.01em; white-space: normal; overflow-wrap: normal; word-break: keep-all; text-align: center; min-width: 0; }
+  .mx-stripe-pagamentos.mx-vestido .mx-abas .SegmentedControl__backContainer { display: none; }
+}
+
+/* ---------- faixa escura: o editor de código do Stripe vira a tela do financeiro do SoftPay ---------- */
+.mx-stripe-pagamentos.mx-vestido .mx-escuro {
+  --buttonColor: var(--m-primaria);
+  --knockoutColor: #ffffff;
+  --buttonHoverColor: #0a4f8e;
+}
+.mx-vestido .mx-editor { margin: 0; }
+.mx-vestido .mx-cartao-escuro { overflow: hidden; background: #0b2236; border-color: rgba(255, 255, 255, .1); }
+.mx-vestido .mx-editor-barra { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid rgba(255, 255, 255, .08); font: 600 13px/1 var(--fontFamily); color: rgba(255, 255, 255, .72); }
+.mx-vestido .mx-editor-barra i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+.mx-vestido .mx-editor-barra span { margin-left: 8px; }
+.mx-vestido .mx-editor-tela { display: block; width: 100%; height: auto; }
+.mx-vestido .mx-editor-rodape { display: grid; gap: 4px; padding: 14px 16px 16px; border-top: 1px solid rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .78); font: 400 15px/1.5 var(--fontFamily); }
+.mx-vestido .mx-editor-rodape strong { color: #fff; font-weight: 700; }
+
+/* ---------- pergunte a uma IA: os três botões lado a lado, também no celular ---------- */
+.mx-vestido .mx-ia-botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 47.99rem) {
+  .mx-stripe-pagamentos.mx-vestido .mx-ia-botoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .mx-stripe-pagamentos.mx-vestido .mx-ia-botoes .CtaButton { justify-content: center; padding-inline: 8px; font-size: 14px; white-space: normal; text-align: center; }
+  .mx-stripe-pagamentos.mx-vestido .mx-ia-botoes .CtaButton .nobr { display: none; }
+}
+
+/* ---------- artigo: a grade de preços do Stripe (título à esquerda, texto à direita) com o texto inteiro ---------- */
+/* o texto do artigo ocupa a coluna larga da grade (3fr) em largura de leitura, sem a caixa estreita da casa */
+.mx-stripe-pagamentos.mx-vestido .vxp-artigo { display: block; max-width: none; }
+.mx-stripe-pagamentos.mx-vestido .mx-topico .PricingGridRow { grid-template-columns: minmax(0, 1fr); }
+.mx-stripe-pagamentos.mx-vestido .mx-topico .PricingGridRow__content { padding-right: var(--columnPaddingNormal, 16px); max-width: 70ch; }
+.mx-stripe-pagamentos.mx-vestido .mx-topico .PricingGridHeader__title { margin-top: 0; }
+.mx-stripe-pagamentos.mx-vestido .mx-artigo .Copy.variant--Section, .mx-stripe-pagamentos.mx-vestido .mx-toc { max-width: 70ch; }
+.mx-vestido .mx-topico .vxp-corpo, .mx-vestido .mx-topico p { font-size: 17px; line-height: 1.7; }
+.mx-vestido .mx-topico h3 { scroll-margin-top: calc(var(--mx-nav) + 16px); }
+.mx-vestido .mx-topico p a, .mx-vestido .vxp-veja a { color: var(--accentColor, var(--m-primaria)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.mx-vestido .mx-topico p a:hover, .mx-vestido .vxp-veja a:hover { color: var(--m-texto); }
+.mx-stripe-pagamentos.mx-vestido .mx-artigo .PricingGrid__stickyNav, .mx-stripe-pagamentos.mx-vestido .mx-artigo [class*="sticky"] { top: calc(var(--mx-nav) + 16px); }
+.mx-vestido .mx-toc { display: grid; gap: 10px; margin-top: 8px; }
+.mx-vestido .mx-toc-titulo { font: 700 13px/1.3 var(--fontFamily); letter-spacing: .04em; color: var(--m-texto-fraco); }
+.mx-vestido .mx-toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 20px; }
+.mx-vestido .mx-toc a { display: flex; align-items: center; min-height: 44px; padding-left: 12px; border-left: 2px solid var(--m-borda); font: 500 15px/1.35 var(--fontFamily); color: var(--m-texto-suave); text-decoration: none; }
+.mx-vestido .mx-toc a:hover, .mx-vestido .mx-toc a.mx-aceso { color: var(--m-texto); border-left-color: var(--accentColor, var(--m-primaria)); }
+.mx-vestido .vxp-veja { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--m-borda); font-size: 15px; color: var(--m-texto-suave); }
+.mx-vestido .vxp-tabela { margin: 20px 0 8px; border: 1px solid var(--m-borda); border-radius: 12px; overflow: clip; }
+.mx-vestido .vxp-tabela table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.mx-vestido .vxp-tabela th, .mx-vestido .vxp-tabela td { padding: 12px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--m-borda); }
+.mx-vestido .vxp-tabela th { font-weight: 700; background: var(--m-superficie); }
+@media (max-width: 47.99rem) {
+  .mx-vestido .mx-topico .vxp-corpo, .mx-vestido .mx-topico p { font-size: 16px; }
+  .mx-stripe-pagamentos.mx-vestido .mx-topico .PricingGridHeader { padding: 16px 0 0; }
+  .mx-stripe-pagamentos.mx-vestido .mx-topico .PricingGridRow__content { padding-top: 4px; }
+  .mx-vestido .mx-toc a { font-size: 14px; }
+  /* tabela vira cartão por linha, com o nome da coluna em cada valor (nunca quadro rolável) */
+  .mx-vestido .vxp-tabela table, .mx-vestido .vxp-tabela tbody { display: block; }
+  .mx-vestido .vxp-tabela thead { display: none; }
+  .mx-vestido .vxp-tabela tr { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 4px 10px; padding: 12px 14px; border-top: 1px solid var(--m-borda); }
+  .mx-vestido .vxp-tabela th, .mx-vestido .vxp-tabela td { display: block; padding: 0; border: 0; background: none; }
+  .mx-vestido .vxp-tabela tr > :first-child { grid-column: 1 / -1; font-weight: 700; }
+  .mx-vestido .vxp-tabela td::before { content: attr(data-rotulo); display: block; font-size: 13px; color: var(--m-texto-fraco); }
+}
+
+/* ---------- FAQ: 5 à vista, o resto atrás de "Ver mais perguntas (+N)"; abrir uma fecha a outra ---------- */
+.mx-stripe-pagamentos.mx-vestido .mx-faq .ColumnLayout[data-columns="2,2"] { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 32px; }
+.mx-vestido .mx-faq-lista { display: grid; }
+.mx-vestido .mx-faq-item { border-bottom: 1px solid var(--m-borda); }
+.mx-vestido .mx-faq-item:first-child { border-top: 1px solid var(--m-borda); }
+.mx-vestido .mx-faq-extra { display: none; }
+.mx-vestido .mx-faq.mx-faq-aberto .mx-faq-extra { display: block; }
+.mx-vestido .mx-faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 12px 0; cursor: pointer; list-style: none; }
+.mx-vestido .mx-faq-item summary::-webkit-details-marker { display: none; }
+.mx-vestido .mx-faq-p { margin: 0; font: var(--fontWeightBold) 17px/1.4 var(--fontFamily); color: var(--m-texto); }
+.mx-vestido .mx-faq-sinal { position: relative; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--m-baixa); }
+.mx-vestido .mx-faq-sinal::before, .mx-vestido .mx-faq-sinal::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 2px; margin: -1px 0 0 -5px; border-radius: 2px; background: var(--m-primaria); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.mx-vestido .mx-faq-sinal::after { transform: rotate(90deg); }
+.mx-vestido .mx-faq-item[open] .mx-faq-sinal::after { transform: rotate(0deg); }
+.mx-vestido .mx-faq-item[open] .mx-faq-sinal::before { transform: rotate(180deg); }
+.mx-vestido .mx-faq-r { padding: 0 40px 18px 0; }
+.mx-vestido .mx-faq-r p { margin: 0; font: var(--fontWeightNormal) 16px/1.65 var(--fontFamily); color: var(--m-texto-suave); }
+.mx-vestido .mx-faq-mais { display: flex; justify-content: center; align-items: center; min-height: 44px; margin: 20px auto 0; cursor: pointer; background: none; border: 0; }
+@media (max-width: 47.99rem) {
+  .mx-stripe-pagamentos.mx-vestido .mx-faq .ColumnLayout[data-columns="2,2"] { grid-template-columns: minmax(0, 1fr); }
+  .mx-vestido .mx-faq-p { font-size: 16px; }
+  .mx-vestido .mx-faq-r { padding-right: 0; }
+}
+
+/* ---------- outros produtos (4): 4 no computador, 2 × 2 no celular ---------- */
+.mx-stripe-pagamentos.mx-vestido .mx-outros .GridLayout { --gridColumns: 4; }
+.mx-vestido .mx-outros .ContentRecommendationCard__link { display: block; height: 100%; text-decoration: none; color: inherit; }
+.mx-vestido .mx-outros .ContentRecommendationCard { height: 100%; }
+.mx-vestido .mx-cartao-icone { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; display: block; }
+.mx-vestido .mx-cartao-texto { margin: 6px 0 0; font: var(--fontWeightNormal) 15px/1.5 var(--fontFamily); color: var(--m-texto-suave); }
+.mx-vestido .mx-cartao-ir { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font: var(--fontWeightSemibold) 15px/1.4 var(--fontFamily); color: var(--accentColor, var(--m-primaria)); }
+@media (max-width: 63.99rem) { .mx-stripe-pagamentos.mx-vestido .mx-outros .GridLayout { --gridColumns: 2; } }
+@media (max-width: 47.99rem) {
+  .mx-stripe-pagamentos.mx-vestido .mx-outros .GridLayout { --columnGap: 12px; --rowGap: 12px; }
+  .mx-vestido .mx-cartao-texto { font-size: 14px; }
+}
+
+/* ---------- chamada final: a coluna 2,1,1 do Stripe; no celular o par de destaques lado a lado ---------- */
+@media (max-width: 47.99rem) {
+  .mx-stripe-pagamentos.mx-vestido .mx-fim .ColumnLayout[data-columns="2,1,1"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx-stripe-pagamentos.mx-vestido .mx-fim .ColumnLayout[data-columns="2,1,1"] > :first-child { grid-column: 1 / -1; }
+  .mx-stripe-pagamentos.mx-vestido .mx-fim .Copy.variant--Detail { --paddingLeft: 12px; --paddingRight: 8px; }
+}
+
+/* ---------- toque e movimento ---------- */
+.mx-stripe-pagamentos.mx-vestido .CtaButton { display: inline-flex; align-items: center; min-height: 44px; padding-top: 0; padding-bottom: 0; border-radius: 22px; }
+.mx-stripe-pagamentos.mx-vestido .CtaButton.variant--Button { transition: transform .16s ease, background-color .2s ease, box-shadow .2s ease; }
+.mx-stripe-pagamentos.mx-vestido .CtaButton.variant--Button:active { transform: scale(.98); }
+@media (max-width: 47.99rem) {
+  /* par de chamadas lado a lado, dividindo a linha */
+  .mx-stripe-pagamentos.mx-vestido .CtaGroup--inline:not(.mx-ia-botoes) { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .mx-stripe-pagamentos.mx-vestido .CtaButton.variant--Button:hover { box-shadow: 0 10px 24px -10px rgba(13, 99, 176, .55); }
+  .mx-vestido .mx-outros .ContentRecommendationCard { transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s ease; }
+  .mx-vestido .mx-outros a:hover .ContentRecommendationCard { transform: translateY(-3px); box-shadow: var(--cardShadowLarge); }
+  .mx-vestido .mx-faq-item summary:hover .mx-faq-p { color: var(--m-primaria); }
+}
+.mx-vestido :focus-visible { outline: 2px solid var(--m-primaria); outline-offset: 3px; border-radius: 6px; }
+@keyframes mx-entrar { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* revelar ao entrar (o script só esconde depois de rodar: sem JS, tudo aparece) */
+.mx-vestido.mx-js .mx-revelar { opacity: 0; transform: translateY(16px); }
+.mx-vestido.mx-js .mx-revelar.mx-visto { opacity: 1; transform: none; transition: opacity .4s cubic-bezier(.22, 1, .36, 1), transform .4s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--i, 0) * 60ms); }
+@media (prefers-reduced-motion: reduce) {
+  .mx-vestido.mx-js .mx-revelar { transform: none; }
+  .mx-vestido.mx-js .mx-revelar.mx-visto { transition: opacity .2s linear; transition-delay: 0s; }
+}

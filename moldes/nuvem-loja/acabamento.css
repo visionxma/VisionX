@@ -1,0 +1,377 @@
+/* Acabamento VisionX do molde nuvem-loja (02/11/2026). Só vale na página VESTIDA (.mx-vestido), nunca na prova:
+   a composição, o tamanho e o espaço são os da Nuvemshop (molde.css); aqui entram a paleta do HotelGestão (laranja
+   buriti, grafite e areia, do globals.css do sistema), a letra do domínio, a hero de tela inteira, os vãos dentro do
+   teto (120 px no computador, 72 no celular), as grades do celular (lado a lado, sem trilho) e as peças que a
+   referência não tem (trilha, palco de prints, artigo, FAQ). */
+
+/* ---------- paleta e letra, papel por papel ---------- */
+.mx-nuvem-loja.mx-vestido {
+  /* ação: o azul nimbus vira o laranja buriti do sistema (branco a 5,8:1) */
+  --primary-nimbus-blue: #b83800;
+  --primary-nimbus-blue-rgb: 184, 56, 0;
+  --button-primary-color: #b83800;
+  /* tinta: o azul-marinho da referência vira o grafite quente */
+  --primary-dark-blue: #1f1b18;
+  --primary-dark-blue-rgb: 31, 27, 24;
+  --primary-clear-blue-bg: #fff4ec;
+  --secondary-text-light-grey: #f7f3ef;
+  --next-space-black: #160e0a;
+  --main-font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  --main-font-family-serif: "Plus Jakarta Sans", system-ui, sans-serif;
+  --section-padding: 56px;
+  --section-padding-half: 32px;
+  --m-acao: #b83800;
+  --m-acao-escura: #9a2f00;
+  --m-tinta: #1f1b18;
+  --m-suave: #57534e;
+  --m-escuro: #160e0a;
+  --m-escuro-2: #2a1810;
+  --m-areia: #fff4ec;
+  --m-borda: #efc9af;
+  --m-regua: rgba(31, 27, 24, .12);
+  --m-brasa: #f2a16b;
+  --mx-nav: 66px;
+  overflow-wrap: anywhere;
+  background: #fff;
+  color: var(--m-tinta);
+  font-family: var(--main-font-family);
+}
+@media (max-width: 991px) { .mx-nuvem-loja.mx-vestido { --mx-nav: 60px; } }
+@media (max-width: 47.99rem) { .mx-nuvem-loja.mx-vestido { --section-padding: 32px; --section-padding-half: 20px; } }
+
+/* o chassi do portal pinta tag nua (a { letter-spacing }, h1-h6 com a letra dele): dentro do molde essas regras
+   voltam ao padrão com o mesmo peso (0,0,1), e qualquer regra da referência (sempre com classe) vence */
+:where(.mx-vestido) :is(a, p, h1, h2, h3, h4, h5, h6, span, strong, em, small, button, ul, ol, li, img, nav, section,
+  article, aside, details, summary, figure, table, caption, th, td, time, label, input) { all: revert; }
+.mx-vestido :is(h1, h2, h3, h4) { text-wrap: balance; }
+.mx-vestido p { text-wrap: pretty; }
+.mx-vestido img { max-width: 100%; height: auto; }
+.mx-vestido .mx-ico, .mx-vestido .mx-ico * { fill: none !important; }
+.mx-vestido .mx-ico { stroke: currentColor; }
+
+/* a ênfase da Nuvemshop é a Ivy Presto em itálico; a letra do domínio não tem itálico desenhado: ênfase = cor */
+.mx-nuvem-loja.mx-vestido .font-serif { font-family: var(--main-font-family); font-style: normal; font-weight: 600; color: var(--m-acao); }
+.mx-nuvem-loja.mx-vestido .wg-hp-lumi .font-serif { color: var(--m-brasa); }
+
+/* ---------- vãos: as seções da referência somam 120 a 270 px entre si; aqui o teto ---------- */
+.mx-nuvem-loja.mx-vestido > section { margin-block: 0; }
+.mx-nuvem-loja.mx-vestido > .mx-artigo, .mx-nuvem-loja.mx-vestido > .mx-faq { padding-block: 56px; }
+@media (max-width: 47.99rem) {
+  .mx-nuvem-loja.mx-vestido > .mx-artigo, .mx-nuvem-loja.mx-vestido > .mx-faq { padding-block: 32px; }
+}
+
+/* ---------- botões: cor viva com texto branco; o hover ESCURECE (a referência clareava para branco) ---------- */
+.mx-nuvem-loja.mx-vestido .btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px;
+  border: 1px solid transparent; border-radius: 999px; font: 600 16px/1.2 var(--main-font-family); text-decoration: none;
+  cursor: pointer; transition: transform .16s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.mx-nuvem-loja.mx-vestido .btn:active { transform: scale(.98); }
+.mx-nuvem-loja.mx-vestido .btn-primary:not(.inverse) { background-color: var(--m-acao); color: #fff; border-color: var(--m-acao); }
+.mx-nuvem-loja.mx-vestido .btn-primary.inverse { background-color: #fff; color: var(--m-acao); border-color: #fff; }
+.mx-nuvem-loja.mx-vestido .btn-secondary { background: transparent; color: var(--m-acao); border-color: var(--m-acao); }
+@media (hover: hover) and (pointer: fine) {
+  .mx-nuvem-loja.mx-vestido .btn-primary:not(.inverse):hover { background-color: var(--m-acao-escura); border-color: var(--m-acao-escura); color: #fff; }
+  .mx-nuvem-loja.mx-vestido .btn-primary.inverse:hover { background-color: var(--m-areia); border-color: var(--m-areia); color: var(--m-acao-escura); }
+  .mx-nuvem-loja.mx-vestido .btn-secondary:hover { background-color: var(--m-acao); border-color: var(--m-acao); color: #fff; }
+}
+.mx-nuvem-loja.mx-vestido .btn-primary:not(.inverse):is(:focus, :active) { color: #fff; }
+.mx-nuvem-loja.mx-vestido :focus-visible { outline: 2px solid var(--m-acao); outline-offset: 3px; border-radius: 8px; }
+.mx-nuvem-loja.mx-vestido :is(.mx-hero, .wg-hp-lumi, .wg-hp-next) :focus-visible { outline-color: #fff; }
+
+/* selo de seção (tagline da referência) */
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront-tagline, .mx-nuvem-loja.mx-vestido .mx-olho {
+  display: inline-flex; align-items: center; margin: 0 0 16px; padding: 4px 10px; border-radius: 8px;
+  font: 600 14px/1.3 var(--main-font-family); color: var(--m-acao); background: var(--m-areia);
+  border: 1px solid rgba(184, 56, 0, .16);
+}
+
+/* ---------- hero: tela inteira, o mapa de reservas de ponta a ponta sob véu reto, texto à esquerda ---------- */
+.mx-nuvem-loja.mx-vestido .mx-hero {
+  position: relative; isolation: isolate; overflow: clip;
+  min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
+  padding: calc(var(--mx-nav) + 24px) 0 48px; background: var(--m-escuro); color: #fff;
+}
+.mx-vestido .mx-hero-midia, .mx-vestido .mx-hero-midia img {
+  position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: 30% top;
+}
+/* véu reto (nunca radial): escuro onde está o texto, aberto onde o mapa conta a história */
+.mx-vestido .mx-hero-veu {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  /* o trecho escuro acompanha a coluna de texto (até ~700 px), não só a porcentagem: em 1024 o texto chega a 60% */
+  background: linear-gradient(90deg, rgba(22, 14, 10, .96) 0%, rgba(22, 14, 10, .92) max(42%, 700px), rgba(22, 14, 10, .6) max(60%, 860px), rgba(22, 14, 10, .2) max(82%, 1100px), rgba(22, 14, 10, .1) 100%);
+}
+.mx-vestido .mx-hero-conteudo { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.mx-vestido .mx-hero-conteudo > * { max-width: 620px; margin: 0; }
+.mx-vestido .mx-trilha { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 500 14px/1.4 var(--main-font-family); color: rgba(255, 255, 255, .72); }
+.mx-vestido .mx-trilha a { color: rgba(255, 255, 255, .86); text-decoration: none; padding-block: 12px; margin-block: -12px; }
+.mx-vestido .mx-trilha a:hover { color: #fff; text-decoration: underline; }
+.mx-vestido .mx-logo { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
+.mx-vestido .mx-hero-titulo { font: 500 clamp(2.25rem, 1.55rem + 2.7vw, 4rem)/1.06 var(--main-font-family); letter-spacing: -.02em; color: #fff; }
+.mx-vestido .mx-hero-lede { font: 400 18px/1.55 var(--main-font-family); color: rgba(255, 255, 255, .9); max-width: 54ch; }
+.mx-vestido .mx-oferta { display: inline-flex; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .24); font: 600 15px/1.3 var(--main-font-family); color: #fff; }
+.mx-vestido .mx-hero-botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .mx-vestido .mx-hero-midia img { animation: mx-aproximar 1.6s cubic-bezier(.22, 1, .36, 1) both; }
+  .mx-vestido .mx-hero-conteudo > * { animation: mx-entrar .7s cubic-bezier(.22, 1, .36, 1) both; }
+  .mx-vestido .mx-hero-conteudo > :nth-child(2) { animation-delay: .06s; }
+  .mx-vestido .mx-hero-conteudo > :nth-child(3) { animation-delay: .12s; }
+  .mx-vestido .mx-hero-conteudo > :nth-child(4) { animation-delay: .18s; }
+  .mx-vestido .mx-hero-conteudo > :nth-child(n+5) { animation-delay: .24s; }
+  @keyframes mx-aproximar { from { transform: scale(1.06); opacity: .6; } to { transform: none; opacity: 1; } }
+}
+@media (max-width: 63.99rem) {
+  .mx-vestido .mx-hero-veu { background: linear-gradient(90deg, rgba(22, 14, 10, .95) 0%, rgba(22, 14, 10, .92) max(60%, 640px), rgba(22, 14, 10, .6) 100%); }
+}
+/* celular: a tela do sistema no celular por cima, o texto embaixo, véu reto de baixo para cima */
+@media (max-width: 47.99rem) {
+  .mx-nuvem-loja.mx-vestido .mx-hero { align-items: end; padding: calc(var(--mx-nav) + 16px) 0 28px; }
+  .mx-vestido .mx-hero-midia img { object-position: center top; }
+  .mx-vestido .mx-hero-veu { background: linear-gradient(0deg, rgba(22, 14, 10, .97) 0%, rgba(22, 14, 10, .96) 60%, rgba(22, 14, 10, .62) 76%, rgba(22, 14, 10, .22) 92%, rgba(22, 14, 10, .12) 100%); }
+  .mx-vestido .mx-hero-conteudo { gap: 14px; }
+  .mx-vestido .mx-trilha { font-size: 13px; }
+  .mx-vestido .mx-logo { width: 44px; height: 44px; border-radius: 11px; }
+  .mx-vestido .mx-hero-lede { font-size: 16px; line-height: 1.5; }
+  .mx-vestido .mx-hero-botoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 8px; margin-top: 4px; }
+  .mx-vestido .mx-hero-botoes .btn { padding-inline: 12px; font-size: 15px; }
+}
+
+/* ---------- recursos: o acordeão da referência (um passo aberto, o palco troca o print) ---------- */
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront { z-index: auto !important; }
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront-body { padding-top: 56px; padding-bottom: 56px; }
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront-steps { top: calc(var(--mx-nav) + 24px); }
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront-header { padding-bottom: 24px; }
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront-step-title { margin: 0; font: 600 18px/1.3 var(--main-font-family); }
+/* a referência apaga o passo fechado com opacity .4 (2,5:1); aqui ele fica em tinta suave legível (5,6:1) */
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront-step:not(.is-active) .wg-hp-storefront-step-title { opacity: 1; color: #6f6862; transition: color .2s ease; }
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront-step.is-active .wg-hp-storefront-step-title { opacity: 1; color: var(--m-tinta); }
+.mx-vestido .mx-passo {
+  display: flex; align-items: center; width: 100%; min-height: 44px; padding: 6px 0; margin: 0; border: 0; background: none;
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront-step-divider { margin: 12px 0; }
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront-step-description { margin: 0; padding-top: 4px; font: 500 16px/1.5 var(--main-font-family); color: var(--m-suave); }
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront-steps .mt-4 { margin-top: 24px; }
+/* passo fechado sai também da leitura (e do medidor de corte); o texto continua no HTML e o fade de saída termina antes */
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront-step:not(.is-active) .wg-hp-storefront-step-content { visibility: hidden; transition: grid-template-rows .4s cubic-bezier(.22, 1, .36, 1), opacity .4s, visibility 0s .4s; }
+.mx-nuvem-loja.mx-vestido .wg-hp-storefront-step.is-active .wg-hp-storefront-step-content { visibility: visible; transition: grid-template-rows .4s cubic-bezier(.22, 1, .36, 1), opacity .4s, visibility 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-step:not(.is-active) .wg-hp-storefront-step-content { transition: opacity .16s linear, visibility 0s .16s; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-step.is-active .wg-hp-storefront-step-content { transition: opacity .16s linear, visibility 0s; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-step:not(.is-active) .wg-hp-storefront-step-title:hover { color: var(--m-tinta); }
+}
+.mx-vestido .mx-palco { display: grid; position: relative; padding: 18px; border-radius: 28px; background: linear-gradient(160deg, var(--m-areia), #fbe3d2); border: 1px solid rgba(184, 56, 0, .12); }
+.mx-vestido .mx-palco .mx-print {
+  grid-area: 1 / 1; display: block; width: 100%; height: auto; aspect-ratio: 1440 / 904; object-fit: cover; object-position: left top;
+  border-radius: 16px; border: 1px solid var(--m-regua); background: #fff; box-shadow: 0 30px 60px -24px rgba(31, 27, 24, .35);
+  opacity: 0; visibility: hidden; transition: opacity .45s cubic-bezier(.22, 1, .36, 1), transform .45s cubic-bezier(.22, 1, .36, 1), visibility 0s .45s;
+  transform: translateY(8px);
+}
+.mx-vestido .mx-palco .mx-print.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .mx-vestido .mx-palco .mx-print { transform: none; transition: opacity .2s linear, visibility 0s .2s; } }
+/* abaixo de 1024 a referência abre todos os passos; aqui o celular copia o computador: um passo aberto por vez,
+   o palco em cima (order:-1 da referência), e o texto dos fechados continua no HTML */
+@media (max-width: 1023.98px) {
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-body { gap: 24px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-steps { gap: 0; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-step-title { margin-bottom: 0; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-step-content { display: grid; grid-template-rows: 0fr; opacity: 0; overflow: hidden; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-step-content > * { overflow: hidden; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-step.is-active .wg-hp-storefront-step-content { grid-template-rows: 1fr; opacity: 1; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-step-divider { display: block; margin: 6px 0; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-stage { position: sticky; top: calc(var(--mx-nav) + 8px); z-index: 2; }
+  .mx-vestido .mx-palco { padding: 10px; border-radius: 20px; }
+  .mx-vestido .mx-palco .mx-print { border-radius: 12px; }
+}
+@media (max-width: 47.99rem) {
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-body { padding-top: 32px; padding-bottom: 32px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-step-title { font-size: 17px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-storefront-steps .mt-4 .btn { width: 100%; }
+}
+
+/* ---------- artigo: índice preso à esquerda, texto à direita ---------- */
+.mx-vestido .mx-artigo { background: #fff; }
+.mx-vestido .mx-artigo-grade { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 64px; align-items: start; }
+.mx-vestido .mx-toc { position: sticky; top: calc(var(--mx-nav) + 24px); display: grid; gap: 12px; }
+.mx-vestido .mx-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-left: 2px solid var(--m-regua); }
+.mx-vestido .mx-toc a { display: flex; align-items: center; min-height: 44px; padding: 8px 0 8px 14px; margin-left: -2px; border-left: 2px solid transparent; font: 500 15px/1.35 var(--main-font-family); color: var(--m-suave); text-decoration: none; }
+.mx-vestido .mx-toc a:hover, .mx-vestido .mx-toc a.mx-aceso { color: var(--m-tinta); border-left-color: var(--m-acao); }
+.mx-vestido .vxp-artigo { font: 400 17px/1.7 var(--main-font-family); color: var(--m-tinta); max-width: 72ch; }
+.mx-vestido .vxp-artigo h2 { margin: 0 0 8px; font: 500 clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)/1.15 var(--main-font-family); letter-spacing: -.015em; }
+.mx-vestido .vxp-artigo .vxp-meta { margin: 0 0 32px; font-size: 15px; color: var(--m-suave); }
+.mx-vestido .vxp-artigo h3 { margin: 40px 0 12px; font: 600 24px/1.25 var(--main-font-family); scroll-margin-top: calc(var(--mx-nav) + 16px); }
+.mx-vestido .vxp-artigo p { margin: 0 0 16px; }
+.mx-vestido .vxp-artigo a { color: var(--m-acao); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.mx-vestido .vxp-artigo a:hover { color: var(--m-acao-escura); }
+.mx-vestido .vxp-artigo .vxp-veja { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--m-regua); font-size: 15px; color: var(--m-suave); }
+.mx-vestido .vxp-tabela { margin: 20px 0 8px; border: 1px solid var(--m-regua); border-radius: 14px; overflow: clip; }
+.mx-vestido .vxp-tabela table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.mx-vestido .vxp-tabela caption { caption-side: top; text-align: left; padding: 14px 16px; font-weight: 700; background: var(--m-areia); }
+.mx-vestido .vxp-tabela th, .mx-vestido .vxp-tabela td { padding: 12px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--m-regua); }
+.mx-vestido .vxp-tabela th { font-weight: 700; background: var(--m-areia); }
+.mx-vestido .vxp-tabela-fonte { font-size: 14px !important; color: var(--m-suave); }
+@media (max-width: 63.99rem) { .mx-vestido .mx-artigo-grade { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 40px; } }
+@media (max-width: 47.99rem) {
+  .mx-vestido .mx-artigo-grade { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .mx-vestido .mx-toc { position: static; }
+  .mx-vestido .mx-toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 0; gap: 4px 12px; }
+  .mx-vestido .mx-toc a { margin-left: 0; padding: 10px 0; border-left: 0; font-size: 14px; }
+  .mx-vestido .vxp-artigo { font-size: 16px; }
+  .mx-vestido .vxp-artigo h3 { font-size: 21px; margin-top: 32px; }
+  /* tabela vira cartão por linha, com o nome da coluna em cada valor (nunca quadro rolável) */
+  .mx-vestido .vxp-tabela table, .mx-vestido .vxp-tabela tbody { display: block; }
+  .mx-vestido .vxp-tabela thead { display: none; }
+  .mx-vestido .vxp-tabela tr { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 4px 10px; padding: 12px 14px; border-top: 1px solid var(--m-regua); }
+  .mx-vestido .vxp-tabela th, .mx-vestido .vxp-tabela td { display: block; padding: 0; border: 0; background: none; }
+  .mx-vestido .vxp-tabela tr > :first-child { grid-column: 1 / -1; font-weight: 700; }
+  .mx-vestido .vxp-tabela td::before { content: attr(data-rotulo); display: block; font-size: 13px; color: var(--m-suave); }
+}
+
+/* ---------- motivos: o cartão dividido da Nuvemshop Next, faixa em laranja e cartão em grafite quente ---------- */
+.mx-nuvem-loja.mx-vestido .wg-hp-next {
+  --next-bg: var(--m-acao);
+  --next-card-min-height: 520px;
+  margin-top: 0; padding: 56px 0;
+}
+.mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-card {
+  background-color: var(--m-escuro);
+  background-image: linear-gradient(120deg, rgba(242, 161, 107, .16) 0%, rgba(242, 161, 107, 0) 55%);
+  box-shadow: 0 40px 80px -40px rgba(22, 14, 10, .6);
+}
+.mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-card-left::before { background: none; }
+.mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-card-right { position: relative; padding: 48px 0 48px 8px; }
+.mx-vestido .mx-print-lado {
+  /* cabe na coluna e encosta na borda direita do cartão: sem estouro escondido */
+  display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1440 / 904;
+  object-fit: cover; object-position: left top; border-radius: 18px 0 0 18px; border: 1px solid rgba(255, 255, 255, .14); border-right: 0;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55);
+}
+.mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-card-right { min-width: 0; display: flex; align-items: center; }
+.mx-nuvem-loja.mx-vestido .wg-hp-next-eyebrow { margin: 0 0 12px; font: 600 15px/1.3 var(--main-font-family); color: var(--m-brasa); }
+.mx-nuvem-loja.mx-vestido .wg-hp-next-title { margin: 0 0 16px; color: #fff; font: 500 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.1 var(--main-font-family); letter-spacing: -.015em; }
+.mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-description { opacity: 1; margin: 0; font: 400 18px/1.5 var(--main-font-family); color: rgba(255, 255, 255, .88); }
+.mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-features { margin-top: 40px; padding-bottom: 0; }
+.mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-feature { min-width: 0; color: #fff; }
+.mx-nuvem-loja.mx-vestido .wg-hp-next .mx-ico { width: 32px; height: 32px; color: #fff; }
+.mx-nuvem-loja.mx-vestido .wg-hp-next-feature-title { margin: 0; font: 600 19px/1.25 var(--main-font-family); color: #fff; }
+.mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-feature-description { opacity: 1; margin: 0; font: 400 16px/1.45 var(--main-font-family); color: #fff; }
+@media (max-width: 1023.98px) {
+  .mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-card { flex-direction: column; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-content { min-height: 0; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-card-right { display: block !important; padding: 0 0 0 var(--next-content-padding); }
+  .mx-vestido .mx-print-lado { width: 100%; height: auto; min-height: 0; }
+}
+@media (max-width: 47.99rem) {
+  .mx-nuvem-loja.mx-vestido .wg-hp-next { --next-card-min-height: 0; --next-card-radius: 24px; --next-content-padding: 24px; padding: 32px 0; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-content { padding-bottom: 20px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-description { font-size: 16px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-features { margin-top: 28px; gap: 24px 16px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-feature { flex: 0 0 calc(50% - 8px); gap: 10px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-feature:last-child { flex: 0 0 100%; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-next-feature-title { font-size: 17px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-feature-description { font-size: 15px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-next .wg-hp-next-cta { width: 100%; }
+}
+
+/* ---------- FAQ: título à esquerda, perguntas à direita; 5 à vista, o resto atrás do "Ver mais (+N)" ---------- */
+.mx-vestido .mx-faq-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.mx-vestido .mx-faq .wg-hp-storefront-header { position: sticky; top: calc(var(--mx-nav) + 24px); padding: 0; }
+.mx-vestido .mx-faq h2 { margin: 0; font: 500 clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)/1.15 var(--main-font-family); letter-spacing: -.015em; color: var(--m-tinta); }
+.mx-vestido .mx-faq-lista { border-top: 1px solid var(--m-regua); }
+.mx-vestido .mx-faq .question-wrapper { border-bottom: 1px solid var(--m-regua); }
+.mx-vestido .mx-faq .question { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 18px 0; cursor: pointer; list-style: none; }
+.mx-vestido .mx-faq .question::-webkit-details-marker { display: none; }
+.mx-vestido .mx-faq .question-title { margin: 0; font: 600 18px/1.35 var(--main-font-family); color: var(--m-tinta); }
+.mx-vestido .mx-faq-seta { flex: none; width: 22px; height: 22px; color: var(--m-acao); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.mx-vestido .mx-faq details[open] .mx-faq-seta { transform: rotate(180deg); }
+.mx-vestido .mx-faq .answer { padding: 0 40px 20px 0; }
+.mx-vestido .mx-faq .answer p { margin: 0; font: 400 16px/1.6 var(--main-font-family); color: var(--m-suave); }
+.mx-vestido .mx-faq .mx-faq-extra { display: none; }
+.mx-vestido .mx-faq.mx-faq-aberto .mx-faq-extra { display: block; }
+.mx-vestido .mx-faq-mais { display: flex; margin: 24px auto 0; }
+@media (hover: hover) and (pointer: fine) { .mx-vestido .mx-faq .question:hover .question-title { color: var(--m-acao); } }
+@media (max-width: 63.99rem) { .mx-vestido .mx-faq-grade { gap: 40px; } }
+@media (max-width: 47.99rem) {
+  .mx-vestido .mx-faq-grade { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .mx-vestido .mx-faq .wg-hp-storefront-header { position: static; }
+  .mx-vestido .mx-faq .question { padding: 14px 0; }
+  .mx-vestido .mx-faq .question-title { font-size: 17px; }
+  .mx-vestido .mx-faq .answer { padding-right: 0; }
+}
+
+/* ---------- pergunte a uma IA: a faixa Lumi, em brasa e grafite; os três botões lado a lado também no celular ---------- */
+.mx-nuvem-loja.mx-vestido .wg-hp-lumi {
+  margin-bottom: 0; padding: 64px 0 72px;
+  background: radial-gradient(118.54% 150.39% at 107.49% 66.7%, #b83800 0, #7a2606 29.81%, #3a1508 65.38%, var(--m-escuro) 100%);
+}
+.mx-nuvem-loja.mx-vestido .wg-hp-lumi::before { background: radial-gradient(313.71% 97.53% at 100% 106.27%, #ee8a45 0, rgba(184, 56, 0, .7) 43.13%, rgba(184, 56, 0, 0) 100%); opacity: .55; }
+.mx-nuvem-loja.mx-vestido .wg-hp-lumi::after { background: linear-gradient(to bottom, transparent 0, var(--m-escuro) 100%); }
+.mx-nuvem-loja.mx-vestido .wg-hp-lumi-title { margin: 0 0 16px; font: 500 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.12 var(--main-font-family); letter-spacing: -.015em; color: #fff; }
+.mx-nuvem-loja.mx-vestido .wg-hp-lumi-description { margin: 0 0 28px; font: 400 18px/1.5 var(--main-font-family); color: rgba(255, 255, 255, .88); }
+.mx-vestido .mx-print-ia {
+  display: block; width: 100%; max-width: 900px; height: auto; border-radius: 18px; padding: 10px;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7);
+}
+@media (max-width: 47.99rem) {
+  .mx-nuvem-loja.mx-vestido .wg-hp-lumi { padding: 40px 0 44px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-lumi-description { font-size: 16px; margin-bottom: 20px; }
+  .mx-nuvem-loja.mx-vestido .mx-ia-botoes { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px !important; }
+  .mx-nuvem-loja.mx-vestido .mx-ia-botoes .btn { padding-inline: 6px; font-size: 14px; }
+  .mx-vestido .mx-print-ia { padding: 6px; border-radius: 14px; }
+}
+
+/* ---------- outros produtos: o bento 2 × 2 da Nuvemshop; no celular continua 2 × 2 (a referência fazia trilho) ---------- */
+.mx-nuvem-loja.mx-vestido .wg-hp-features { padding-top: 48px; padding-bottom: 56px; --features-card-min-height: 420px; --features-card-height: 420px; }
+.mx-nuvem-loja.mx-vestido .wg-hp-features-title { margin: 0; font: 500 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.1 var(--main-font-family); letter-spacing: -.015em; color: var(--m-tinta); }
+.mx-nuvem-loja.mx-vestido .wg-hp-features .wg-hp-features-header { padding-bottom: 32px; }
+.mx-nuvem-loja.mx-vestido .wg-hp-features .feature-card .feature-card-bg .feature-card-bg-img { object-position: left top; }
+/* o cartão já traz texto impresso na imagem: a faixa do título fica quase opaca para as duas camadas de texto não se cruzarem */
+.mx-nuvem-loja.mx-vestido .wg-hp-features .feature-card .feature-card-overlay { background: linear-gradient(to top, rgba(22, 14, 10, .97) 0, rgba(22, 14, 10, .94) 40%, rgba(22, 14, 10, .45) 62%, rgba(22, 14, 10, 0) 82%); }
+.mx-nuvem-loja.mx-vestido .wg-hp-features .feature-card-title { margin: 0; font: 700 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.15 var(--main-font-family); color: #fff; }
+.mx-nuvem-loja.mx-vestido .wg-hp-features .feature-card .feature-card-description { margin: 0; opacity: 1; max-height: none; padding-top: 8px; font: 400 17px/1.45 var(--main-font-family); color: rgba(255, 255, 255, .9); }
+.mx-nuvem-loja.mx-vestido .wg-hp-features .feature-card .feature-card-arrow { color: var(--m-acao); min-width: 44px; min-height: 44px; }
+@media (hover: hover) and (pointer: fine) {
+  .mx-nuvem-loja.mx-vestido .wg-hp-features .feature-card:hover .feature-card-bg { transform: scale(1.04); }
+}
+@media (max-width: 767px) {
+  .mx-nuvem-loja.mx-vestido .wg-hp-features { margin-top: 0; border-radius: 0; padding-top: 28px; padding-bottom: 32px; --features-card-min-height: 0; --features-card-height: auto; --features-card-radius: 18px; --features-content-padding: 14px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-features .wg-hp-features-header { padding: 0 16px 20px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-features .features-carousel-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; overflow: visible; scroll-snap-type: none; padding-inline: 16px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-features .features-carousel-slide { flex: none; width: auto; max-width: none; padding: 0; min-height: 0; height: auto; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-features .feature-card { min-height: 0; aspect-ratio: 1 / 1; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-features .feature-card .feature-card-content { padding-right: 14px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-features .features-carousel-slide .feature-card-title { font-size: 19px; }
+  /* copy resumida no celular: a descrição do cartão fica no HTML e sai da tela; o nome leva ao produto */
+  .mx-nuvem-loja.mx-vestido .wg-hp-features .feature-card .feature-card-description { display: none; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-features .feature-card .feature-card-arrow { display: none; }
+}
+
+/* ---------- chamada final: o pré-rodapé com mídia larga, com o mapa de reservas ---------- */
+.mx-nuvem-loja.mx-vestido .wg-hp-pre-footer { padding-top: 56px; }
+.mx-nuvem-loja.mx-vestido .wg-hp-pre-footer .pre-footer-header { padding-bottom: 40px; }
+.mx-nuvem-loja.mx-vestido .wg-hp-pre-footer .pre-footer-title { margin: 0; font: 500 clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem)/1.08 var(--main-font-family); letter-spacing: -.02em; color: var(--m-tinta); }
+.mx-vestido .mx-cta-texto { margin: 12px 0 0; font: 400 18px/1.5 var(--main-font-family); color: var(--m-suave); }
+.mx-nuvem-loja.mx-vestido .wg-hp-pre-footer .pre-footer-video-wrapper { background: linear-gradient(160deg, var(--m-areia), #fbe3d2); padding: 20px 20px 0; }
+.mx-vestido .mx-print-cta { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 18px 18px 0 0; box-shadow: 0 30px 60px -24px rgba(31, 27, 24, .35); }
+@media (max-width: 47.99rem) {
+  .mx-nuvem-loja.mx-vestido .wg-hp-pre-footer { padding-top: 32px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-pre-footer .pre-footer-header { padding-bottom: 24px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-pre-footer .pre-footer-header > div.d-flex { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-pre-footer .pre-footer-header .btn { padding-inline: 10px; font-size: 15px; }
+  .mx-vestido .mx-cta-texto { font-size: 16px; }
+  .mx-nuvem-loja.mx-vestido .wg-hp-pre-footer .pre-footer-video-wrapper { padding: 10px 10px 0; }
+  .mx-vestido .mx-print-cta { border-radius: 12px 12px 0 0; }
+}
+
+/* ---------- movimento: revelar ao entrar (o script só esconde depois de rodar: sem JS, tudo aparece) ---------- */
+@keyframes mx-entrar { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.mx-vestido.mx-js .mx-revelar { opacity: 0; transform: translateY(16px); }
+.mx-vestido.mx-js .mx-revelar.mx-visto { opacity: 1; transform: none; transition: opacity .4s cubic-bezier(.22, 1, .36, 1), transform .4s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--i, 0) * 60ms); }
+@media (prefers-reduced-motion: reduce) {
+  .mx-vestido.mx-js .mx-revelar { transform: none; }
+  .mx-vestido.mx-js .mx-revelar.mx-visto { transition: opacity .2s linear; transition-delay: 0s; }
+  .mx-vestido .btn { transition: none; }
+}
