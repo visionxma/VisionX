@@ -1,0 +1,19 @@
+/* paleta e fontes da FONTE do molde, geradas por vestir-css.mjs: só para a prova contra a captura */
+.mx-stripe-pagamentos {
+  --m-fundo: #ffffff;
+  --m-fundo-2: #f6f9fc;
+  --m-superficie: #e7eaef;
+  --m-superficie-2: #0c2e4e;
+  --m-borda: #cfd7df;
+  --m-texto: #0a2540;
+  --m-texto-suave: #425466;
+  --m-texto-fraco: #8c9eb1;
+  --m-primaria: #9966ff;
+  --m-primaria-2: #00c4c4;
+  --m-sobre-primaria: #ffffff;
+  --m-destaque: #11efe3;
+  --m-sobre-destaque: #0a2540;
+  --m-baixa: #f0e8ff;
+  --m-inv-fundo: #0a2540;
+  --m-inv-texto: #ffffff;
+}

@@ -25,6 +25,9 @@ export const MOLDE_POR_PRODUTO = {
   frox: 'rd-crm',
   softpay: 'stripe-pagamentos',
   hotelgestao: 'nuvem-loja',
+  finagro: 'jira-gestao',
+  tarrafa: 'buffer-social',
+  construsoft: 'procore-obra',
 };
 
 // prints REAIS de cada produto (sistema rodando com dados de demonstração), em site/img/moldes/<slug>/
@@ -52,10 +55,15 @@ const cache = new Map();
 export async function carregarMolde(id) {
   if (cache.has(id)) return cache.get(id);
   const pasta = join(RAIZ_MOLDES, id);
-  const mod = await import(pathToFileURL(join(pasta, 'molde.mjs')).href);
+  // molde em construção que quebra no import não derruba o site: a página volta ao corpo antigo, com aviso
+  let mod;
+  try { mod = await import(pathToFileURL(join(pasta, 'molde.mjs')).href); }
+  catch (err) { console.warn(`AVISO molde ${id}: não carregou (${err.message}); a página sai no corpo antigo`); cache.set(id, null); return null; }
   const ler = (f) => (existsSync(join(pasta, f)) ? readFileSync(join(pasta, f), 'utf8') : '');
-  // o CSS publicado = o da referência (escopado e vestido) + o acabamento da VisionX, que só vale em .mx-vestido
-  const m = { id, pasta, mod, css: [ler('molde.css'), ler('acabamento.css')].filter(Boolean).join('\n'), js: ler('molde.js') };
+  const lerChassi = (f) => (existsSync(join(RAIZ_MOLDES, f)) ? readFileSync(join(RAIZ_MOLDES, f), 'utf8') : '');
+  // o CSS publicado = o chassi das páginas com molde (cabeçalho fixo que vira cápsula, cor viva com texto branco) +
+  // o da referência (escopado e vestido) + o acabamento da VisionX, que só vale em .mx-vestido
+  const m = { id, pasta, mod, css: [lerChassi('_chassi.css'), ler('molde.css'), ler('acabamento.css')].filter(Boolean).join('\n'), js: [lerChassi('_chassi.js'), ler('molde.js')].filter(Boolean).join('\n') };
   cache.set(id, m);
   return m;
 }
@@ -80,7 +88,12 @@ export function publicarAtivos(m, siteDir) {
 }
 
 // corpo da página com o molde: o elemento raiz do corpo leva data-molde (o portão confere na página servida)
+// a mídia do produto vem daqui (MIDIA_POR_PRODUTO) ou do próprio molde (export const midia = { <slug>: {...} })
+// render que quebra devolve null: a página sai no corpo antigo, com aviso (molde em construção não derruba o site)
 export function corpoComMolde(m, ctx) {
-  const midia = MIDIA_POR_PRODUTO[ctx.p.slug] || {};
-  return `<main class="main-wrapper mx-pagina" data-molde="${m.id}"><div class="mx-${m.id} mx-vestido" data-molde="${m.id}">${m.mod.render({ ...ctx, midia })}</div>`;
+  const midia = MIDIA_POR_PRODUTO[ctx.p.slug] || (m.mod.midia && m.mod.midia[ctx.p.slug]) || {};
+  let html;
+  try { html = m.mod.render({ ...ctx, midia }); }
+  catch (err) { console.warn(`AVISO molde ${m.id} em ${ctx.p.slug}: render quebrou (${err.message}); a página sai no corpo antigo`); return null; }
+  return `<main class="main-wrapper mx-pagina" data-molde="${m.id}"><div class="mx-${m.id} mx-vestido" data-molde="${m.id}">${html}</div>`;
 }
