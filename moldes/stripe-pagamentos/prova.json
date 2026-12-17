@@ -1,0 +1,334 @@
+{
+  "referencia": "https://stripe.com/br/payments",
+  "molde": "stripe-pagamentos",
+  "captura": "/Users/victorgabryellferreiraqueiroz/.jarvis/visionx/clones/capturas/stripe-payments",
+  "quando": "2026-11-03T03:16:24.050Z",
+  "limiar": 0.12,
+  "larguras": {
+    "390": {
+      "altura_molde_origem": 8998,
+      "rolagem_lateral": 0,
+      "secoes": [
+        {
+          "secao": 2,
+          "tipo": "hero com gradiente e cartão do checkout",
+          "ref": {
+            "y": 74,
+            "altura": 1139
+          },
+          "molde": {
+            "y": 0,
+            "altura": 1083
+          },
+          "total": 0.0433,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1083
+        },
+        {
+          "secao": 3,
+          "tipo": "quatro vantagens com ícone",
+          "ref": {
+            "y": 1130,
+            "altura": 1209
+          },
+          "molde": {
+            "y": 1000,
+            "altura": 1209
+          },
+          "total": 0.0008,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1209
+        },
+        {
+          "secao": 7,
+          "tipo": "tópicos à esquerda + abas com cartão à direita",
+          "ref": {
+            "y": 7137,
+            "altura": 1769
+          },
+          "molde": {
+            "y": 2209,
+            "altura": 1769
+          },
+          "total": 0.0316,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1769
+        },
+        {
+          "secao": 12,
+          "tipo": "faixa escura: lista + cartão do editor de código",
+          "ref": {
+            "y": 19298,
+            "altura": 1485
+          },
+          "molde": {
+            "y": 3978,
+            "altura": 1485
+          },
+          "total": 0.061,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1485
+        },
+        {
+          "secao": 13,
+          "tipo": "chamada \"como funciona\"",
+          "ref": {
+            "y": 20783,
+            "altura": 667
+          },
+          "molde": {
+            "y": 5464,
+            "altura": 667
+          },
+          "total": 0,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 667
+        },
+        {
+          "secao": 14,
+          "tipo": "grade de preços",
+          "ref": {
+            "y": 21451,
+            "altura": 1133
+          },
+          "molde": {
+            "y": 6131,
+            "altura": 1133
+          },
+          "total": 0.0002,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1133
+        },
+        {
+          "secao": 15,
+          "tipo": "cartões de recomendação",
+          "ref": {
+            "y": 22584,
+            "altura": 779
+          },
+          "molde": {
+            "y": 7264,
+            "altura": 779
+          },
+          "total": 0,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 779
+        },
+        {
+          "secao": 16,
+          "tipo": "chamada final com dois destaques",
+          "ref": {
+            "y": 23363,
+            "altura": 954
+          },
+          "molde": {
+            "y": 8043,
+            "altura": 954
+          },
+          "total": 0.0005,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 954
+        }
+      ],
+      "total": 0.0215,
+      "pior": 0.061,
+      "passou": true
+    },
+    "1440": {
+      "altura_molde_origem": 6336,
+      "rolagem_lateral": 0,
+      "secoes": [
+        {
+          "secao": 2,
+          "tipo": "hero com gradiente e cartão do checkout",
+          "ref": {
+            "y": 76,
+            "altura": 1133
+          },
+          "molde": {
+            "y": 0,
+            "altura": 1077
+          },
+          "total": 0.0003,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1077
+        },
+        {
+          "secao": 3,
+          "tipo": "quatro vantagens com ícone",
+          "ref": {
+            "y": 904,
+            "altura": 762
+          },
+          "molde": {
+            "y": 772,
+            "altura": 762
+          },
+          "total": 0.0003,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 762
+        },
+        {
+          "secao": 7,
+          "tipo": "tópicos à esquerda + abas com cartão à direita",
+          "ref": {
+            "y": 5298,
+            "altura": 1237
+          },
+          "molde": {
+            "y": 1534,
+            "altura": 1237
+          },
+          "total": 0.0005,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1237
+        },
+        {
+          "secao": 12,
+          "tipo": "faixa escura: lista + cartão do editor de código",
+          "ref": {
+            "y": 14761,
+            "altura": 1003
+          },
+          "molde": {
+            "y": 2771,
+            "altura": 1003
+          },
+          "total": 0.0165,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 1003
+        },
+        {
+          "secao": 13,
+          "tipo": "chamada \"como funciona\"",
+          "ref": {
+            "y": 15764,
+            "altura": 617
+          },
+          "molde": {
+            "y": 3773,
+            "altura": 617
+          },
+          "total": 0,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 617
+        },
+        {
+          "secao": 14,
+          "tipo": "grade de preços",
+          "ref": {
+            "y": 16381,
+            "altura": 857
+          },
+          "molde": {
+            "y": 4390,
+            "altura": 857
+          },
+          "total": 0.0001,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 857
+        },
+        {
+          "secao": 15,
+          "tipo": "cartões de recomendação",
+          "ref": {
+            "y": 17238,
+            "altura": 576
+          },
+          "molde": {
+            "y": 5247,
+            "altura": 576
+          },
+          "total": 0,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 576
+        },
+        {
+          "secao": 16,
+          "tipo": "chamada final com dois destaques",
+          "ref": {
+            "y": 17814,
+            "altura": 513
+          },
+          "molde": {
+            "y": 5823,
+            "altura": 513
+          },
+          "total": 0.0002,
+          "altura_dif": 0,
+          "passou": true,
+          "motivos": [],
+          "altura": 513
+        }
+      ],
+      "total": 0.0027,
+      "pior": 0.0165,
+      "passou": true
+    }
+  },
+  "omitidas": [
+    {
+      "secao": 4,
+      "tipo": "logos de clientes",
+      "motivo": "logos de empresas reais clientes da referência; nada de cliente inventado"
+    },
+    {
+      "secao": 6,
+      "tipo": "checkout animado com depoimento",
+      "motivo": "carrossel animado do checkout da própria referência (canvas e vídeo), depoimento da OpenAI e logos de empresas reais"
+    },
+    {
+      "secao": 8,
+      "tipo": "pagamentos presenciais",
+      "motivo": "vídeo do leitor de cartão da referência e logos de empresas reais"
+    },
+    {
+      "secao": 9,
+      "tipo": "Payments Intelligence Suite",
+      "motivo": "gráficos animados com números da referência e depoimento do Slack (pessoa e empresa reais)"
+    },
+    {
+      "secao": 10,
+      "tipo": "plataforma unificada",
+      "motivo": "números de disponibilidade e certificações da própria referência; nada se inventa"
+    },
+    {
+      "secao": 11,
+      "tipo": "prêmio Forrester",
+      "motivo": "prêmio de terceiro e depoimento da Shopify (pessoa e empresa reais)"
+    }
+  ],
+  "faltando": [],
+  "passou": true,
+  "falhas": []
+}
